@@ -1,8 +1,13 @@
+import os
+
 import requests
 from rdflib import Graph, Namespace
 
-SERVER = "http://10.227.245.23:3030"
-AUTH = ("datainterop", "meic.2026")
+# Server and credentials come from the environment, never from the repository:
+#   WHS_FUSEKI_URL   e.g. https://<host>   (Fuseki base URL)
+#   WHS_FUSEKI_USER / WHS_FUSEKI_PASSWORD
+SERVER = os.environ["WHS_FUSEKI_URL"].rstrip("/")
+AUTH = (os.environ["WHS_FUSEKI_USER"], os.environ["WHS_FUSEKI_PASSWORD"])
 SH = Namespace("http://www.w3.org/ns/shacl#")
 
 # 1. descarregar as shapes do named graph
