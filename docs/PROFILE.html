@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>WHS Metadata Application Profile (MAP) 2.0</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    span.underline{text-decoration: underline;}
+    div.column{display: inline-block; vertical-align: top; width: 50%;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    ul.task-list{list-style: none;}
+  </style>
+  <style>
+      body { max-width: 46rem; margin: 2rem auto; padding: 0 1rem;
+             font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+             line-height: 1.5; color: #1a1a1a; }
+      h1 { font-size: 1.5rem; margin-bottom: 0.2rem; }
+      h2 { font-size: 1.15rem; margin-top: 1.8rem; }
+      .sub { color: #666; margin-top: 0; }
+      code { background: #f2f2f2; padding: 0.1rem 0.3rem; border-radius: 3px; }
+      a { color: #0b5cad; }
+      pre { background:#f2f2f2; padding:0.6rem; overflow-x:auto; }
+      pre code { padding:0; }
+      table { border-collapse: collapse; width: 100%; font-size: 0.95rem; }
+      td, th { text-align: left; padding: 0.3rem 0.5rem; border-bottom: 1px solid #e5e5e5; vertical-align: top; }
+      footer { margin-top: 2.5rem; font-size: 0.85rem; color: #666;
+               border-top: 1px solid #e5e5e5; padding-top: 1rem; }
+    </style>
+  <link rel="alternate" type="text/turtle" href="vocab/whs-terms.ttl">
+</head>
+<body>
+<h1 id="whs-metadata-application-profile-map--version-20">WHS Metadata Application Profile (MAP) — version 2.0</h1>
+<p>User documentation of the profile used by the UNESCO World Heritage knowledge graph (WHS-KG): what each entity and property means, which values are allowed, and how to query it. The profile follows the Singapore Framework for Dublin Core Application Profiles; its machine-actionable form is the SHACL shapes graph <a href="whs-shapes.ttl"><code>pipeline/whs-shapes.ttl</code></a>.</p>
+<table>
+<tbody>
+<tr class="odd">
+<td>Profile URI</td>
+<td><code>https://w3id.org/whs/profile</code></td>
+</tr>
+<tr class="even">
+<td>Element set</td>
+<td><code>https://w3id.org/whs/terms/</code> (<a href="vocab/whs-terms.ttl"><code>vocab/whs-terms.ttl</code></a>)</td>
+</tr>
+<tr class="odd">
+<td>Shapes</td>
+<td><code>https://w3id.org/whs/shapes/</code> (<a href="whs-shapes.ttl"><code>pipeline/whs-shapes.ttl</code></a>)</td>
+</tr>
+<tr class="even">
+<td>Alignment</td>
+<td><a href="https://github.com/marianamalta/whs-kg/tree/main/alignment"><code>alignment/</code></a> — RDFS/OWL axioms, SSSOM mapping set, CIDOC CRM view</td>
+</tr>
+<tr class="odd">
+<td>Licence</td>
+<td>CC BY 4.0 (documentation, element set, data); MIT (code, shapes)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="1-functional-requirements">1. Functional requirements</h2>
+<p>The profile must let a consumer (i) identify every property on the World Heritage List by a persistent URI traceable to the official record; (ii) retrieve its names, descriptions and justification in the official languages; (iii) know when it was inscribed, under which criteria, where it is, and in which State(s) Party and region; (iv) know when, and for which type of danger, it was on the List of World Heritage in Danger; and (v) link it to Wikidata, Getty TGN and the UNESCO Thesaurus. Use cases and competency questions: see the paper (Section 3) and <a href="https://github.com/marianamalta/whs-kg/tree/main/queries"><code>queries/</code></a>.</p>
+<h2 id="2-vocabulary-strategy">2. Vocabulary strategy</h2>
+<ul>
+<li><strong>Primary target vocabulary: DCMI Metadata Terms.</strong> Every attribute that a DCMI term can carry uses that term.</li>
+<li><strong>Local refinements (<code>whs:</code>) only where DCMI has no term with the needed meaning</strong>, each declared <code>rdfs:subPropertyOf</code> a DCMI term. A DCMI-only consumer that applies RDFS entailment (or reads the pre-computed <code>graph/entailed</code>) sees a plain DCMI description.</li>
+<li><strong>Secondary vocabularies only where DCMI has no term at all:</strong> W3C Basic Geo (coordinates), DBpedia ontology (area), schema.org (version, <code>sameAs</code>), Wikidata (criteria), CIDOC CRM (the two entity classes and the link to danger events).</li>
+<li><strong>Value vocabularies:</strong> Getty TGN (States Parties), WHS region scheme (SKOS, mapped to the UNESCO Thesaurus), UNESCO Thesaurus (danger types), Wikidata (the ten criteria). Syntax encoding schemes: ISO 639 language tags, EDTF (Library of Congress Extended Date/Time Format).</li>
+</ul>
+<h2 id="3-domain-model">3. Domain model</h2>
+<pre><code>            whs:criterionJustification            crm:P12i_was_present_at
+ CriterionJustification  &lt;──────  Site (crm:E18_Physical_Thing)  ──────&gt;  Danger Listing (crm:E5_Event)
+ (whs:CriterionJustification)        │                                    dcterms:subject → danger type
+  dcterms:subject → criterion        ├─ whs:stateParty → TGN nation        dcterms:temporal → EDTF interval(s)
+  whs:justification &quot;...&quot;@lang       ├─ whs:region     → WHS region (SKOS)
+                                     ├─ wdt:P2614      → Wikidata criterion item
+                                     └─ schema:sameAs  → Wikidata item
+</code></pre>
+<p>URI patterns:</p>
+<table>
+<thead>
+<tr class="header">
+<th>Resource</th>
+<th>Pattern</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Site</td>
+<td><code>https://w3id.org/whs/site/{id_no}</code></td>
+<td><code>site/755</code></td>
+</tr>
+<tr class="even">
+<td>Danger listing</td>
+<td><code>https://w3id.org/whs/danger/{id_no}-{n}</code></td>
+<td><code>danger/366-1</code></td>
+</tr>
+<tr class="odd">
+<td>Criterion justification</td>
+<td><code>https://w3id.org/whs/justification/{id_no}-{criterion}</code></td>
+<td><code>justification/755-4</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="4-description-set-profile">4. Description set profile</h2>
+<h3 id="site--crme18_physical_thing">Site — <code>crm:E18_Physical_Thing</code></h3>
+<p><code>E18</code> rather than <code>E27 Site</code> because the List contains natural and mixed properties and <code>E27</code> is defined for areas shaped by human activity.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Attribute</th>
+<th>Property</th>
+<th>Value</th>
+<th>Card.</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Identifier</td>
+<td><code>dcterms:identifier</code></td>
+<td><code>xsd:integer</code></td>
+<td>1</td>
+<td>Official <code>id_no</code>.</td>
+</tr>
+<tr class="even">
+<td>Official record</td>
+<td><code>dcterms:source</code></td>
+<td>IRI</td>
+<td>1</td>
+<td><code>https://whc.unesco.org/en/list/{id_no}</code>. <strong>New in 2.0.</strong></td>
+</tr>
+<tr class="odd">
+<td>Version</td>
+<td><code>schema:version</code></td>
+<td><code>xsd:integer</code> ≥ 1</td>
+<td>0–1</td>
+<td>From the UNESCO suffix: rev = 1, bis = 2, ter = 3, quater = 4, quinquies = 5. Absent = original entry (version 0).</td>
+</tr>
+<tr class="even">
+<td>Name</td>
+<td><code>dcterms:title</code></td>
+<td><code>rdf:langString</code></td>
+<td>1–n</td>
+<td>One per language (en, fr, es, ru, ar, zh).</td>
+</tr>
+<tr class="odd">
+<td>Short description</td>
+<td><code>dcterms:description</code></td>
+<td><code>rdf:langString</code></td>
+<td>0–n</td>
+<td>One per language.</td>
+</tr>
+<tr class="even">
+<td>Justification</td>
+<td><code>whs:justification</code> ⊑ <code>dcterms:description</code></td>
+<td><code>rdf:langString</code></td>
+<td>0–n</td>
+<td>Statement of Outstanding Universal Value (en, fr). <strong>Replaces <code>schema:description</code> (1.0).</strong></td>
+</tr>
+<tr class="odd">
+<td>Criterion justification</td>
+<td><code>whs:criterionJustification</code></td>
+<td>IRI → CriterionJustification</td>
+<td>0–n</td>
+<td>Only when the official text is segmented by criterion. <strong>New in 2.0.</strong></td>
+</tr>
+<tr class="even">
+<td>Date inscribed</td>
+<td><code>dcterms:dateAccepted</code></td>
+<td>EDTF (<code>YYYY</code> or <code>YYYY-MM-DD</code>)</td>
+<td>1</td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>Secondary date</td>
+<td><code>dcterms:date</code></td>
+<td>EDTF</td>
+<td>0–n</td>
+<td>Later official changes (extensions, etc.).</td>
+</tr>
+<tr class="even">
+<td>Latitude / longitude</td>
+<td><code>geo:lat</code> / <code>geo:long</code></td>
+<td><code>xsd:decimal</code></td>
+<td>0–1</td>
+<td>WGS84, decimal degrees; representative point.</td>
+</tr>
+<tr class="odd">
+<td>Area</td>
+<td><code>dbo:areaTotal</code></td>
+<td><code>xsd:decimal</code>, <strong>m²</strong></td>
+<td>0–1</td>
+<td>Inscribed core area (not buffer zone). Source hectares × 10 000. <strong>1.0 used <code>xsd:double</code> in hectares.</strong></td>
+</tr>
+<tr class="even">
+<td>Criterion</td>
+<td><code>wdt:P2614</code></td>
+<td>Wikidata item</td>
+<td>1–n</td>
+<td><code>wd:Q23038972</code> (i), <code>Q23038976</code> (ii), <code>Q23038977</code> (iii), <code>Q23038978</code> (iv), <code>Q23038979</code> (v), <code>Q23038980</code> (vi), <code>Q23038981</code> (vii), <code>Q23038983</code> (viii), <code>Q23038985</code> (ix), <code>Q23038986</code> (x).</td>
+</tr>
+<tr class="odd">
+<td>State Party</td>
+<td><code>whs:stateParty</code> ⊑ <code>dcterms:spatial</code></td>
+<td>Getty TGN IRI</td>
+<td>1–n</td>
+<td>Repeated for transboundary properties. <strong>Replaces <code>edm:country</code> (1.0).</strong></td>
+</tr>
+<tr class="even">
+<td>Region</td>
+<td><code>whs:region</code> ⊑ <code>dcterms:spatial</code></td>
+<td>WHS region IRI</td>
+<td>1–n</td>
+<td>One of the five concepts of the WHS region scheme (<a href="vocab/whs-regions.ttl"><code>vocab/whs-regions.ttl</code></a>), mapped to the UNESCO Thesaurus. <strong>Replaces bare <code>dcterms:spatial</code> with <code>mt7.x</code> URIs (1.0), which did not dereference.</strong></td>
+</tr>
+<tr class="odd">
+<td>Same as</td>
+<td><code>schema:sameAs</code></td>
+<td>Wikidata IRI</td>
+<td>0–1</td>
+<td>Reconciled via P757. Not <code>owl:sameAs</code>, to avoid merging statements.</td>
+</tr>
+<tr class="even">
+<td>Danger listing</td>
+<td><code>crm:P12i_was_present_at</code></td>
+<td>IRI → Danger Listing</td>
+<td>0–n</td>
+<td>One per danger type.</td>
+</tr>
+</tbody>
+</table>
+<p>Not materialised (derivable, design principle P3): <strong>category</strong> (Cultural/Natural/Mixed, from the criteria — see <code>queries/cq06</code>) and <strong>transboundary</strong> (more than one <code>whs:stateParty</code> — see <code>queries/cq05</code>).</p>
+<h3 id="danger-listing--crme5_event">Danger Listing — <code>crm:E5_Event</code></h3>
+<table>
+<thead>
+<tr class="header">
+<th>Attribute</th>
+<th>Property</th>
+<th>Value</th>
+<th>Card.</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Danger type</td>
+<td><code>dcterms:subject</code></td>
+<td>danger-type VES</td>
+<td>1</td>
+<td>See below.</td>
+</tr>
+<tr class="even">
+<td>Period</td>
+<td><code>dcterms:temporal</code></td>
+<td>EDTF interval</td>
+<td>1–n</td>
+<td><code>2002/2006</code> (closed), <code>1986/..</code> (still on the List).</td>
+</tr>
+</tbody>
+</table>
+<p>Danger-type VES (excerpt of the UNESCO Thesaurus):</p>
+<table>
+<thead>
+<tr class="header">
+<th>Label</th>
+<th>Concept</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>War</td>
+<td><code>unescot:concept8105</code></td>
+<td>Armed conflict, civil unrest</td>
+</tr>
+<tr class="even">
+<td>Pollution</td>
+<td><code>unescot:concept6445</code></td>
+<td></td>
+</tr>
+<tr class="odd">
+<td>Natural hazards</td>
+<td><code>unescot:concept4772</code></td>
+<td></td>
+</tr>
+<tr class="even">
+<td>Materials</td>
+<td><code>unescot:concept640</code></td>
+<td>Deterioration of the property's fabric. The Thesaurus has no concept for material deterioration; the closest concept, "Materials", is used as a proxy.</td>
+</tr>
+<tr class="odd">
+<td>Urbanization</td>
+<td><code>unescot:concept448</code></td>
+<td>Urbanization and development pressure</td>
+</tr>
+</tbody>
+</table>
+<h3 id="criterion-justification--whscriterionjustification">Criterion Justification — <code>whs:CriterionJustification</code></h3>
+<table>
+<thead>
+<tr class="header">
+<th>Attribute</th>
+<th>Property</th>
+<th>Value</th>
+<th>Card.</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Criterion</td>
+<td><code>dcterms:subject</code></td>
+<td>Wikidata criterion item</td>
+<td>1</td>
+</tr>
+<tr class="even">
+<td>Text</td>
+<td><code>whs:justification</code></td>
+<td><code>rdf:langString</code></td>
+<td>1–n</td>
+</tr>
+</tbody>
+</table>
+<h2 id="5-using-the-profile">5. Using the profile</h2>
+<ul>
+<li><strong>Query the endpoint</strong> (default graph = union of all graphs) with the prefixes in <a href="https://github.com/marianamalta/whs-kg/tree/main/queries"><code>queries/</code></a>. Ready-made queries for the competency questions of the paper: <code>cq01</code>–<code>cq11</code>.</li>
+<li><strong>If you only know DCMI Terms</strong>: query <code>dcterms:spatial</code>, <code>dcterms:description</code> — the entailed graph exposes the <code>whs:</code> refinements under their DCMI super-properties (<code>queries/cq12</code>).</li>
+<li><strong>If you only know CIDOC CRM</strong>: query graph <code>https://w3id.org/whs/graph/crm</code>, produced by <a href="https://github.com/marianamalta/whs-kg/blob/main/alignment/crm-view.rq"><code>alignment/crm-view.rq</code></a> (appellations, identifiers, E53 places with WKT, E54 dimensions, E52 time-spans; one sub-event per danger period; <code>queries/cq13</code>).</li>
+<li><strong>Validate your own data against the profile</strong>: <code>pyshacl -s pipeline/whs-shapes.ttl -e vocab/whs-terms.ttl your-data.ttl</code>.</li>
+</ul>
+<h2 id="6-versioning">6. Versioning</h2>
+<p>The profile, the element set and the shapes share a semantic version (<code>owl:versionInfo</code>). Changes from 1.0 to 2.0 are listed in <a href="https://github.com/marianamalta/whs-kg/blob/main/CHANGES.md"><code>CHANGES.md</code></a>. Terms are never deleted from the <code>whs:</code> namespace; withdrawn terms will be marked <code>owl:deprecated true</code>.</p>
+<footer>Source: <a href="https://github.com/marianamalta/whs-kg/blob/main/docs/PROFILE.md">docs/PROFILE.md</a> · <a href="./">WHS-KG home</a></footer>
+</body>
+</html>
