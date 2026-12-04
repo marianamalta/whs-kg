@@ -103,7 +103,12 @@ removal year.
 (`out/whs.ttl`), so run it before copying the new dumps to `docs/`. For each
 property it reports whether it was **added** (`+`), **removed** (`-`), or
 **changed** (`~`), listing the removed and added triples of the property, its
-danger events and its criterion justifications. The
+danger events and its criterion justifications. Texts are compared as a reader
+sees them (Unicode NFC, invisible characters such as bidirectional marks and
+zero-width spaces ignored, whitespace collapsed): properties whose texts differ
+only in such characters are counted separately as *cosmetic*, and an edited
+long text is shown once, around its first difference. The delta file still
+contains every byte-level change. The
 full rebuild remains the canonical dump; the delta file lets a triple store
 hosting the graph be updated in place, and the changelog documents exactly what
 each World Heritage Committee session changed.

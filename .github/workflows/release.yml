@@ -17,13 +17,13 @@ jobs:
   release:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
       - name: Version = MAJOR.MINOR from CITATION.cff, PATCH = date
         id: v
         run: |
           base=$(grep '^version:' CITATION.cff | sed -E 's/version: "?([0-9]+\.[0-9]+).*/\1/')
           echo "tag=v${base}.$(date -u +%Y%m%d)" >> "$GITHUB_OUTPUT"
-      - uses: softprops/action-gh-release@v2
+      - uses: softprops/action-gh-release@v3
         with:
           tag_name: ${{ steps.v.outputs.tag }}
           name: WHS-KG ${{ steps.v.outputs.tag }}
