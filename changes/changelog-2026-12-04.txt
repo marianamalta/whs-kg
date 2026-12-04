@@ -1,0 +1,712 @@
+diff ../docs/whs.ttl -> out/whs.ttl (2026-12-04)
+added:   25
+removed: 0
+changed: 154
+cosmetic only (invisible characters or whitespace): 257
+
++ 927  Ancient Buddhist Site of Sarnath
++ 1581  Beaches of the D-Day Landings, Normandy, 1944
++ 1715  Gdynia Modernist City Centre
++ 1719  The wider area of Mount Olympus
++ 1724  Wadi Wurayah
++ 1742  Aqaba Marine Reserve
++ 1750  The Roças of Sao Tome and Principe: Colonial Agricultural System and Forced Migration
++ 1751  Okefenokee National Wildlife Refuge
++ 1752  Aalto Works
++ 1755  Royal Capetian Fortresses of Languedoc
++ 1757  Ancient Capitals of Asuka and Fujiwara
++ 1758  The Bony Fish Fossils of the Western Limfjord – Evolution and Climate Adaptation in the Earliest Eocene
++ 1759  The Cemetery Complexes of the Xiongnu Nobility
++ 1760  Rock Mosques and Associated Sacred Sites of Mangystau
++ 1761  Wat Phra Mahathat Woramahawihan, Nakhon Si Thammarat
++ 1762  The system of Italian-style condominio theatres of the 18th and 19th centuries in Central Italy
++ 1765  Jingdezhen Handicraft Porcelain Industry Sites
++ 1766  Tashkent Modernist Architecture. Modernity and Tradition in Central Asia
++ 1768  The Medinas of the Historic Sultanates of the Comoros
++ 1769  Village of Sidi Bou Saïd
++ 1770  Alamūt Castle and Related Fortifications
++ 1774  Amazonia Theaters
++ 1808  Boma–Badingilo Migratory Landscape
++ 1809  Sebastia
++ 1810  Mount Amel Castles
+~ 3  Aachen Cathedral
+      - site/3  <http://dbpedia.org/ontology/areaTotal>  "2000.0"^^<http://www.w3.org/2001/XMLSchema#decimal>
+      + site/3  <http://dbpedia.org/ontology/areaTotal>  "2230.0"^^<http://www.w3.org/2001/XMLSchema#decimal>
+~ 4  L’Anse aux Meadows National Historic Site
+      - site/4  <http://purl.org/dc/terms/title>  "Sitio histórico nacional de l“™Anse aux Meadows"@es
+      + site/4  <http://purl.org/dc/terms/title>  "Sitio histórico nacional de l’Anse aux Meadows"@es
+~ 24  Nahanni National Park
+      - site/24  <http://dbpedia.org/ontology/areaTotal>  "4765600000.0"^^<http://www.w3.org/2001/XMLSchema#decimal>
+      + site/24  <http://dbpedia.org/ontology/areaTotal>  "4823428800.0"^^<http://www.w3.org/2001/XMLSchema#decimal>
+~ 30  Historic Centre of Warsaw
+      - site/30  <http://dbpedia.org/ontology/areaTotal>  "259300.0"^^<http://www.w3.org/2001/XMLSchema#decimal>
+      + site/30  <http://dbpedia.org/ontology/areaTotal>  "258900.0"^^<http://www.w3.org/2001/XMLSchema#decimal>
+~ 42  Boyana Church
+      - site/42  <http://www.w3.org/2003/01/geo/wgs84_pos#lat>  "42.6446319444"^^<http://www.w3.org/2001/XMLSchema#decimal>
+      - site/42  <http://www.w3.org/2003/01/geo/wgs84_pos#long>  "23.2661827778"^^<http://www.w3.org/2001/XMLSchema#decimal>
+      + site/42  <http://www.w3.org/2003/01/geo/wgs84_pos#lat>  "42.6451666667"^^<http://www.w3.org/2001/XMLSchema#decimal>
+      + site/42  <http://www.w3.org/2003/01/geo/wgs84_pos#long>  "23.2655277778"^^<http://www.w3.org/2001/XMLSchema#decimal>
+~ 43  Madara Rider
+      - site/43  <http://www.w3.org/2003/01/geo/wgs84_pos#lat>  "43.277375"^^<http://www.w3.org/2001/XMLSchema#decimal>
+      - site/43  <http://www.w3.org/2003/01/geo/wgs84_pos#long>  "27.118894"^^<http://www.w3.org/2001/XMLSchema#decimal>
+      + site/43  <http://www.w3.org/2003/01/geo/wgs84_pos#lat>  "43.2774166667"^^<http://www.w3.org/2001/XMLSchema#decimal>
+      + site/43  <http://www.w3.org/2003/01/geo/wgs84_pos#long>  "27.1189444444"^^<http://www.w3.org/2001/XMLSchema#decimal>
+~ 58  Urnes Stave Church
+      - site/58  <http://dbpedia.org/ontology/areaTotal>  "2100.0"^^<http://www.w3.org/2001/XMLSchema#decimal>
+      - site/58  <http://www.w3.org/2003/01/geo/wgs84_pos#lat>  "61.2982594908"^^<http://www.w3.org/2001/XMLSchema#decimal>
+      - site/58  <http://www.w3.org/2003/01/geo/wgs84_pos#long>  "7.322678289"^^<http://www.w3.org/2001/XMLSchema#decimal>
+      + site/58  <http://dbpedia.org/ontology/areaTotal>  "2070.0"^^<http://www.w3.org/2001/XMLSchema#decimal>
+~ 59  Bryggen
+      - site/59  <http://dbpedia.org/ontology/areaTotal>  "11960.0"^^<http://www.w3.org/2001/XMLSchema#decimal>
+      + site/59  <http://dbpedia.org/ontology/areaTotal>  "12680.0"^^<http://www.w3.org/2001/XMLSchema#decimal>
+~ 87  Ancient Thebes with its Necropolis
+      - site/87  <http://schema.org/sameAs>  <http://www.wikidata.org/entity/Q101583>
+      + site/87  <http://schema.org/sameAs>  <http://www.wikidata.org/entity/Q141298543>
+~ 93  Church and Dominican Convent of Santa Maria delle Grazie with “The Last Supper” by Leonardo da Vinci
+      - site/93  <http://dbpedia.org/ontology/areaTotal>  "15000.0"^^<http://www.w3.org/2001/XMLSchema#decimal>
+      + site/93  <http://dbpedia.org/ontology/areaTotal>  "9600.0"^^<http://www.w3.org/2001/XMLSchema#decimal>
+~ 98  Plitvice Lakes National Park
+      - site/98  <http://dbpedia.org/ontology/areaTotal>  "296307700.0"^^<http://www.w3.org/2001/XMLSchema#decimal>
+      - site/98  <http://schema.org/version>  "2"^^<http://www.w3.org/2001/XMLSchema#integer>
+      + site/98  <http://dbpedia.org/ontology/areaTotal>  "295817100.0"^^<http://www.w3.org/2001/XMLSchema#decimal>
+~ 115  Meidan Emam, Esfahan
+      + site/115  <http://dbpedia.org/ontology/areaTotal>  "130000.0"^^<http://www.w3.org/2001/XMLSchema#decimal>
+~ 131  City of Valletta
+      - site/131  <http://dbpedia.org/ontology/areaTotal>  "555000.0"^^<http://www.w3.org/2001/XMLSchema#decimal>
+      + site/131  <http://dbpedia.org/ontology/areaTotal>  "746600.0"^^<http://www.w3.org/2001/XMLSchema#decimal>
+~ 136  Garamba National Park
+      - site/136  <http://dbpedia.org/ontology/areaTotal>  "5000000000.0"^^<http://www.w3.org/2001/XMLSchema#decimal>
+      ~ site/136  <http://purl.org/dc/terms/description>@en
+          was: The park's immense savannahs, grass…
+          now: The property, located in the north-…
+      ~ site/136  <http://purl.org/dc/terms/description>@zh
+          was: 公园拥有广阔的大草原、草场以及森林区域，其间星罗棋布地分布着…
+          now: 该遗产地位于刚果民主共和国东北部，是中非仅存的广阔且连续的森…
+      ~ site/136  <http://purl.org/dc/terms/description>@ar
+          was: يتضمن هذا المنتزه سافانا شاسعة …
+          now: يقع هذا الموقع في شمال شرق جمهو…
+      ~ site/136  <http://purl.org/dc/terms/description>@es
+          was: Este sitio de 790.000 hectáreas…
+          now: El bien, situado en el noreste …
+      ~ site/136  <http://purl.org/dc/terms/description>@fr
+          was: Comprenant d'immenses savanes,…
+          now: Le bien, situé dans le nord-es…
+      ~ site/136  <http://purl.org/dc/terms/description>@ru
+          was: Обширные редколесья, древесные и…
+          now: Объект расположен на северо-вост…
+      - site/136  <http://purl.org/dc/terms/title>  "منتزه غارامبا الوطني"@ar
+      - site/136  <http://www.w3.org/2003/01/geo/wgs84_pos#lat>  "4.0"^^<http://www.w3.org/2001/XMLSchema#decimal>
+      - site/136  <http://www.w3.org/2003/01/geo/wgs84_pos#long>  "29.25"^^<http://www.w3.org/2001/XMLSchema#decimal>
+      - site/136  <http://www.wikidata.org/prop/direct/P2614>  <http://www.wikidata.org/entity/Q23038981>
+      + site/136  <http://dbpedia.org/ontology/areaTotal>  "5127360000.0"^^<http://www.w3.org/2001/XMLSchema#decimal>
+      + site/136  <http://purl.org/dc/terms/date>  "2026"
+      + site/136  <http://purl.org/dc/terms/title>  "حديقة غارامبا الوطنية"@ar
+      + site/136  <http://www.wikidata.org/prop/direct/P2614>  <http://www.wikidata.org/entity/Q23038985>
+~ 153  Niokolo-Koba National Park
+      - site/153  <http://www.w3.org/2003/01/geo/wgs84_pos#lat>  "12.841271"^^<http://www.w3.org/2001/XMLSchema#decimal>
+      - site/153  <http://www.w3.org/2003/01/geo/wgs84_pos#long>  "-12.899781"^^<http://www.w3.org/2001/XMLSchema#decimal>
+      + site/153  <http://www.w3.org/2003/01/geo/wgs84_pos#lat>  "13.011"^^<http://www.w3.org/2001/XMLSchema#decimal>
+      + site/153  <http://www.w3.org/2003/01/geo/wgs84_pos#long>  "-13.018"^^<http://www.w3.org/2001/XMLSchema#decimal>
+~ 155  Mount Nimba Strict Nature Reserve
+      - site/155  <http://dbpedia.org/ontology/areaTotal>  "175400000.0"^^<http://www.w3.org/2001/XMLSchema#decimal>
+      + site/155  <http://dbpedia.org/ontology/areaTotal>  "176326200.0"^^<http://www.w3.org/2001/XMLSchema#decimal>
+~ 217  Ancient City of Nessebar
+      - site/217  <http://dbpedia.org/ontology/areaTotal>  "347100.0"^^<http://www.w3.org/2001/XMLSchema#decimal>
+      - site/217  <http://www.w3.org/2003/01/geo/wgs84_pos#lat>  "42.6591111111"^^<http://www.w3.org/2001/XMLSchema#decimal>
+      - site/217  <http://www.w3.org/2003/01/geo/wgs84_pos#long>  "27.7360277778"^^<http://www.w3.org/2001/XMLSchema#decimal>
+      + site/217  <http://dbpedia.org/ontology/areaTotal>  "347200.0"^^<http://www.w3.org/2001/XMLSchema#decimal>
+~ 240  Khajuraho Group of Monuments
+      - site/240  <http://schema.org/sameAs>  <http://www.wikidata.org/entity/Q26258435>
+      + site/240  <http://schema.org/sameAs>  <http://www.wikidata.org/entity/Q167298>
+~ 267  Old City of Berne
+      - site/267  <http://dbpedia.org/ontology/areaTotal>  "846840.0"^^<http://www.w3.org/2001/XMLSchema#decimal>
+      + site/267  <http://dbpedia.org/ontology/areaTotal>  "918600.0"^^<http://www.w3.org/2001/XMLSchema#decimal>
+~ 277  Hatra
+      - site/277  <http://dbpedia.org/ontology/areaTotal>  "3237500.0"^^<http://www.w3.org/2001/XMLSchema#decimal>
+      + site/277  <http://dbpedia.org/ontology/areaTotal>  "6260000.0"^^<http://www.w3.org/2001/XMLSchema#decimal>
+~ 292  Cologne Cathedral
+      + site/292  <http://dbpedia.org/ontology/areaTotal>  "8740.0"^^<http://www.w3.org/2001/XMLSchema#decimal>
+~ 293  Anjar
+      + site/293  <http://dbpedia.org/ontology/areaTotal>  "163400.0"^^<http://www.w3.org/2001/XMLSchema#decimal>
+~ 294  Baalbek
+      + site/294  <http://dbpedia.org/ontology/areaTotal>  "173500.0"^^<http://www.w3.org/2001/XMLSchema#decimal>
+~ 295  Byblos
+      + site/295  <http://dbpedia.org/ontology/areaTotal>  "269700.0"^^<http://www.w3.org/2001/XMLSchema#decimal>
+~ 299  Tyre
+      + danger/299-1  <http://purl.org/dc/terms/subject>  <http://vocabularies.unesco.org/thesaurus/concept8105>
+      + danger/299-1  <http://purl.org/dc/terms/temporal>  "2026/.."
+      + danger/299-1  <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  <http://www.cidoc-crm.org/cidoc-crm/E5_Event>
+      + site/299  <http://www.cidoc-crm.org/cidoc-crm/P12i_was_present_at>  <https://w3id.org/whs/danger/299-1>
+~ 331  Medina of Marrakesh
+      ~ site/331  <http://purl.org/dc/terms/description>@fr
+          was: … merveilles, tels le palais Bandiâ, la medersa Ben Youssef, …
+          now: … merveilles, tels le palais Badiâ, la medersa Ben Youssef, l…
+      ~ site/331  <http://purl.org/dc/terms/description>@es
+          was: …itectónicas como el palacio Bandia, la madraza de Ben Yussef…
+          now: …itectónicas como el palacio Badia, la madraza de Ben Yussef,…
+      ~ site/331  <http://purl.org/dc/terms/description>@en
+          was: …tectural jewels include the Bandiâ Palace, the Ben Youssef M…
+          now: …tectural jewels include the Badiâ Palace, the Ben Youssef Ma…
+~ 348  Old Town of Ávila with its Extra-Muros Churches
+      - site/348  <http://dbpedia.org/ontology/areaTotal>  "364000.0"^^<http://www.w3.org/2001/XMLSchema#decimal>
+      + site/348  <http://dbpedia.org/ontology/areaTotal>  "372860.0"^^<http://www.w3.org/2001/XMLSchema#decimal>
+~ 352  Rock Art of Alta
+      - site/352  <http://www.w3.org/2003/01/geo/wgs84_pos#lat>  "69.95"^^<http://www.w3.org/2001/XMLSchema#decimal>
+      - site/352  <http://www.w3.org/2003/01/geo/wgs84_pos#long>  "23.18333"^^<http://www.w3.org/2001/XMLSchema#decimal>
+~ 358  Great Mosque and Hospital of Divriği
+      - site/358  <http://dbpedia.org/ontology/areaTotal>  "20160000.0"^^<http://www.w3.org/2001/XMLSchema#decimal>
+~ 359  Thracian Tomb of Sveshtari
+      - site/359  <http://dbpedia.org/ontology/areaTotal>  "6476000.0"^^<http://www.w3.org/2001/XMLSchema#decimal>
+      - site/359  <http://www.w3.org/2003/01/geo/wgs84_pos#lat>  "43.66667"^^<http://www.w3.org/2001/XMLSchema#decimal>
+      - site/359  <http://www.w3.org/2003/01/geo/wgs84_pos#long>  "26.66667"^^<http://www.w3.org/2001/XMLSchema#decimal>
+      + site/359  <http://dbpedia.org/ontology/areaTotal>  "9000.0"^^<http://www.w3.org/2001/XMLSchema#decimal>
+      + site/359  <http://www.w3.org/2003/01/geo/wgs84_pos#lat>  "43.7449166667"^^<http://www.w3.org/2001/XMLSchema#decimal>
+      + site/359  <http://www.w3.org/2003/01/geo/wgs84_pos#long>  "26.7665277778"^^<http://www.w3.org/2001/XMLSchema#decimal>
+~ 371  Ironbridge Gorge
+      - site/371  <http://dbpedia.org/ontology/areaTotal>  "5479000.0"^^<http://www.w3.org/2001/XMLSchema#decimal>
+      - site/371  <http://www.w3.org/2003/01/geo/wgs84_pos#lat>  "52.62638889"^^<http://www.w3.org/2001/XMLSchema#decimal>
+      - site/371  <http://www.w3.org/2003/01/geo/wgs84_pos#long>  "-2.472777778"^^<http://www.w3.org/2001/XMLSchema#decimal>
+      + site/371  <http://dbpedia.org/ontology/areaTotal>  "5499200.0"^^<http://www.w3.org/2001/XMLSchema#decimal>
+~ 372  Studley Royal Park including the Ruins of Fountains Abbey
+      - site/372  <http://dbpedia.org/ontology/areaTotal>  "3100000.0"^^<http://www.w3.org/2001/XMLSchema#decimal>
+      + site/372  <http://dbpedia.org/ontology/areaTotal>  "3120500.0"^^<http://www.w3.org/2001/XMLSchema#decimal>
+~ 373  Stonehenge, Avebury and Associated Sites
+      - site/373  <http://dbpedia.org/ontology/areaTotal>  "49854000.0"^^<http://www.w3.org/2001/XMLSchema#decimal>
+      + site/373  <http://dbpedia.org/ontology/areaTotal>  "51523900.0"^^<http://www.w3.org/2001/XMLSchema#decimal>
+~ 374  Castles and Town Walls of King Edward in Gwynedd
+      - site/374  <http://dbpedia.org/ontology/areaTotal>  "60000.0"^^<http://www.w3.org/2001/XMLSchema#decimal>
+      + site/374  <http://dbpedia.org/ontology/areaTotal>  "72700.0"^^<http://www.w3.org/2001/XMLSchema#decimal>
+~ 383  Cathedral, Alcázar and Archivo de Indias in Seville
+      - site/383  <http://purl.org/dc/terms/title>  "Catedral, alcÃ¡zar y Archivo de Indias de Sevilla"@es
+      + site/383  <http://purl.org/dc/terms/title>  "Catedral, alcázar y Archivo de Indias de Sevilla"@es
+~ 387  St Kilda
+      - site/387  <http://dbpedia.org/ontology/areaTotal>  "242014004.0"^^<http://www.w3.org/2001/XMLSchema#decimal>
+      + site/387  <http://dbpedia.org/ontology/areaTotal>  "258370000.0"^^<http://www.w3.org/2001/XMLSchema#decimal>
+~ 395  Piazza del Duomo, Pisa
+      + site/395  <http://schema.org/sameAs>  <http://www.wikidata.org/entity/Q750245>
+~ 400  Budapest, including the Banks of the Danube, the Buda Castle Quarter and Andrássy Avenue
+      - site/400  <http://dbpedia.org/ontology/areaTotal>  "4733000.0"^^<http://www.w3.org/2001/XMLSchema#decimal>
+      + site/400  <http://dbpedia.org/ontology/areaTotal>  "4760000.0"^^<http://www.w3.org/2001/XMLSchema#decimal>
+~ 420  City of Potosí
+      - site/420  <http://dbpedia.org/ontology/areaTotal>  "22110000.0"^^<http://www.w3.org/2001/XMLSchema#decimal>
+      + site/420  <http://dbpedia.org/ontology/areaTotal>  "22109300.0"^^<http://www.w3.org/2001/XMLSchema#decimal>
+~ 425  Blenheim Palace
+      + site/425  <http://dbpedia.org/ontology/areaTotal>  "9610000.0"^^<http://www.w3.org/2001/XMLSchema#decimal>
+~ 426  Palace of Westminster and Westminster Abbey including Saint Margaret’s Church
+      - site/426  <http://dbpedia.org/ontology/areaTotal>  "102600.0"^^<http://www.w3.org/2001/XMLSchema#decimal>
+      + site/426  <http://dbpedia.org/ontology/areaTotal>  "103000.0"^^<http://www.w3.org/2001/XMLSchema#decimal>
+~ 428  City of Bath
+      - site/428  <http://dbpedia.org/ontology/areaTotal>  "29000000.0"^^<http://www.w3.org/2001/XMLSchema#decimal>
+      + site/428  <http://dbpedia.org/ontology/areaTotal>  "28700000.0"^^<http://www.w3.org/2001/XMLSchema#decimal>
+~ 433  Bahla Fort
+      + site/433  <http://dbpedia.org/ontology/areaTotal>  "3464400.0"^^<http://www.w3.org/2001/XMLSchema#decimal>
+~ 488  Tower of London
+      + site/488  <http://dbpedia.org/ontology/areaTotal>  "75000.0"^^<http://www.w3.org/2001/XMLSchema#decimal>
+~ 494  Andrefana Dry Forests
+      - site/494  <http://purl.org/dc/terms/title>  "غابات أندرفانا الجافة [توسيع مساحة"@ar
+      + site/494  <http://purl.org/dc/terms/title>  "غابات أندرفانا الجافة"@ar
+~ 496  Canterbury Cathedral, St Augustine's Abbey, and St Martin's Church
+      - site/496  <http://dbpedia.org/ontology/areaTotal>  "181700.0"^^<http://www.w3.org/2001/XMLSchema#decimal>
+      + site/496  <http://dbpedia.org/ontology/areaTotal>  "185800.0"^^<http://www.w3.org/2001/XMLSchema#decimal>
+~ 511  Archaeological Site of Mystras
+      - site/511  <http://dbpedia.org/ontology/areaTotal>  "544300.0"^^<http://www.w3.org/2001/XMLSchema#decimal>
+      + site/511  <http://dbpedia.org/ontology/areaTotal>  "556400.0"^^<http://www.w3.org/2001/XMLSchema#decimal>
+~ 517  Archaeological Site of Olympia
+      - site/517  <http://dbpedia.org/ontology/areaTotal>  "1056000.0"^^<http://www.w3.org/2001/XMLSchema#decimal>
+      + site/517  <http://dbpedia.org/ontology/areaTotal>  "1056080.0"^^<http://www.w3.org/2001/XMLSchema#decimal>
+~ 530  Delos
+      - site/530  <http://dbpedia.org/ontology/areaTotal>  "3506400.0"^^<http://www.w3.org/2001/XMLSchema#decimal>
+      + site/530  <http://dbpedia.org/ontology/areaTotal>  "3501300.0"^^<http://www.w3.org/2001/XMLSchema#decimal>
+~ 556  Engelsberg Ironworks
+      - site/556  <http://dbpedia.org/ontology/areaTotal>  "95960.0"^^<http://www.w3.org/2001/XMLSchema#decimal>
+      + site/556  <http://dbpedia.org/ontology/areaTotal>  "96000.0"^^<http://www.w3.org/2001/XMLSchema#decimal>
+~ 557  Rock Carvings in Tanum
+      - site/557  <http://dbpedia.org/ontology/areaTotal>  "41376090.0"^^<http://www.w3.org/2001/XMLSchema#decimal>
+      + site/557  <http://dbpedia.org/ontology/areaTotal>  "41320000.0"^^<http://www.w3.org/2001/XMLSchema#decimal>
+~ 597  Hurezi Monastery
+      ~ site/597  <http://purl.org/dc/terms/description>@fr
+          was: …n Brancovan, le monastère de Horezu, en Valachie, est un che…
+          now: …n Brancovan, le monastère de Hurezi, en Valachie, est un che…
+      ~ site/597  <http://purl.org/dc/terms/description>@en
+          was: …ce Constantine Brancovan, the monastery of Horezu, in Walach…
+          now: …ce Constantine Brancovan, the Hurezi Monastery, in Walachia,…
+      - site/597  <http://purl.org/dc/terms/title>  "Monastery of Horezu"@en
+      - site/597  <http://purl.org/dc/terms/title>  "Monastère de Horezu"@fr
+      + site/597  <http://purl.org/dc/terms/title>  "Monastère de Hurezi"@fr
+      + site/597  <http://purl.org/dc/terms/title>  "Hurezi Monastery"@en
+~ 617  Historic Centre of Český Krumlov
+      - site/617  <http://dbpedia.org/ontology/areaTotal>  "519100.0"^^<http://www.w3.org/2001/XMLSchema#decimal>
+      + site/617  <http://dbpedia.org/ontology/areaTotal>  "516500.0"^^<http://www.w3.org/2001/XMLSchema#decimal>
+~ 621  Historic Centre of Telč
+      - site/621  <http://dbpedia.org/ontology/areaTotal>  "360000.0"^^<http://www.w3.org/2001/XMLSchema#decimal>
+      + site/621  <http://dbpedia.org/ontology/areaTotal>  "361800.0"^^<http://www.w3.org/2001/XMLSchema#decimal>
+~ 623  Mines of Rammelsberg, Historic Town of Goslar and Upper Harz Water Management System
+      ~ site/623  <http://purl.org/dc/terms/description>@ru
+          was: История города Рёрос связана с…
+          now: Водохозяйственная система горн…
+      - site/623  <http://purl.org/dc/terms/title>  "Шахтерский город Рёрус и его окрестности"@ru
+      + site/623  <http://purl.org/dc/terms/title>  "Рудники Раммельсберга, исторический город Гослар и водохозяйственная…
+~ 630  K’gari
+      ~ site/630  <http://purl.org/dc/terms/description>@fr
+          was: …ientale de l’Australie, K’gari (Île Fraser), longue de 122 k…
+          now: …ientale de l’Australie, K’gari, longue de 122 km, est la plu…
+      ~ site/630  <http://purl.org/dc/terms/description>@en
+          was: K’gari (Fraser Island) lies just off …
+          now: K’gari lies just off the east coast o…
+      - site/630  <http://purl.org/dc/terms/title>  "K’gari (Isla Fraser)"@es
+      - site/630  <http://purl.org/dc/terms/title>  "K’gari (Fraser Island)"@en
+      - site/630  <http://purl.org/dc/terms/title>  "K’gari (Île Fraser)"@fr
+      + site/630  <http://purl.org/dc/terms/title>  "K’gari"@en
+      + site/630  <http://purl.org/dc/terms/title>  "K’gari"@fr
+      + site/630  <http://purl.org/dc/terms/title>  "K’gari"@es
+~ 659  Brú na Bóinne - Archaeological Ensemble of the Bend of the Boyne
+      - site/659  <http://dbpedia.org/ontology/areaTotal>  "7700000.0"^^<http://www.w3.org/2001/XMLSchema#decimal>
+      + site/659  <http://dbpedia.org/ontology/areaTotal>  "7960800.0"^^<http://www.w3.org/2001/XMLSchema#decimal>
+~ 669  Routes of Santiago de Compostela: Camino Francés and Routes of Northern Spain
+      - site/669  <http://purl.org/dc/terms/title>  "طرق سان جاك دو كومبوستيل في شمال إسبانيا [توسيع نطاق موقع"@ar
+      + site/669  <http://purl.org/dc/terms/title>  "طرق سان جاك دو كومبوستيل في شمال إسبانيا"@ar
+      + site/669  <http://schema.org/sameAs>  <http://www.wikidata.org/entity/Q39081159>
+~ 672  Ha Long Bay - Cat Ba Archipelago
+      - site/672  <http://purl.org/dc/terms/title>  "خليج هالونغ – أرخبيل كاتبا [توسيع مساحة"@ar
+      + site/672  <http://purl.org/dc/terms/title>  "خليج هالونغ – أرخبيل كاتبا"@ar
+~ 678  Complex of Hué Monuments
+      - site/678  <http://schema.org/sameAs>  <http://www.wikidata.org/entity/Q10769129>
+      + site/678  <http://schema.org/sameAs>  <http://www.wikidata.org/entity/Q10810560>
+~ 685  Doñana National Park
+      - site/685  <http://dbpedia.org/ontology/areaTotal>  "542517000.0"^^<http://www.w3.org/2001/XMLSchema#decimal>
+      + site/685  <http://dbpedia.org/ontology/areaTotal>  "542516500.0"^^<http://www.w3.org/2001/XMLSchema#decimal>
+~ 705  Ancient Building Complex in the Wudang Mountains
+      + site/705  <http://dbpedia.org/ontology/areaTotal>  "692700.0"^^<http://www.w3.org/2001/XMLSchema#decimal>
+~ 712  City of Vicenza and the Palladian Villas of the Veneto
+      - site/712  <http://dbpedia.org/ontology/areaTotal>  "3338700.0"^^<http://www.w3.org/2001/XMLSchema#decimal>
+      + site/712  <http://dbpedia.org/ontology/areaTotal>  "3374900.0"^^<http://www.w3.org/2001/XMLSchema#decimal>
+~ 728  Old and New Towns of Edinburgh
+      + site/728  <http://dbpedia.org/ontology/areaTotal>  "4430000.0"^^<http://www.w3.org/2001/XMLSchema#decimal>
+~ 730  Crespi d'Adda
+      + site/730  <http://dbpedia.org/ontology/areaTotal>  "1059200.0"^^<http://www.w3.org/2001/XMLSchema#decimal>
+~ 731  Hanseatic Town of Visby
+      + site/731  <http://dbpedia.org/ontology/areaTotal>  "1043000.0"^^<http://www.w3.org/2001/XMLSchema#decimal>
+~ 732  Kutná Hora: Historical Town Centre with the Church of St Barbara and the Cathedral of Our Lady at Sedlec
+      - site/732  <http://dbpedia.org/ontology/areaTotal>  "624370.0"^^<http://www.w3.org/2001/XMLSchema#decimal>
+      + site/732  <http://dbpedia.org/ontology/areaTotal>  "620000.0"^^<http://www.w3.org/2001/XMLSchema#decimal>
+~ 739  Schokland and Surroundings
+      - site/739  <http://schema.org/sameAs>  <http://www.wikidata.org/entity/Q69307>
+      + site/739  <http://schema.org/sameAs>  <http://www.wikidata.org/entity/Q140869527>
+~ 740  Gough and Inaccessible Islands
+      - site/740  <http://dbpedia.org/ontology/areaTotal>  "79000000.0"^^<http://www.w3.org/2001/XMLSchema#decimal>
+      + site/740  <http://dbpedia.org/ontology/areaTotal>  "3979000000.0"^^<http://www.w3.org/2001/XMLSchema#decimal>
+~ 749  W-Arly-Pendjari Complex
+      - site/749  <http://www.w3.org/2003/01/geo/wgs84_pos#lat>  "11.8841666667"^^<http://www.w3.org/2001/XMLSchema#decimal>
+      - site/749  <http://www.w3.org/2003/01/geo/wgs84_pos#long>  "2.4877777778"^^<http://www.w3.org/2001/XMLSchema#decimal>
+~ 757  Sceilg Mhichíl
+      - site/757  <http://dbpedia.org/ontology/areaTotal>  "219000.0"^^<http://www.w3.org/2001/XMLSchema#decimal>
+      + site/757  <http://dbpedia.org/ontology/areaTotal>  "215800.0"^^<http://www.w3.org/2001/XMLSchema#decimal>
+~ 762  Church Town of Gammelstad, Luleå
+      - site/762  <http://dbpedia.org/ontology/areaTotal>  "164020.0"^^<http://www.w3.org/2001/XMLSchema#decimal>
+      + site/762  <http://dbpedia.org/ontology/areaTotal>  "164000.0"^^<http://www.w3.org/2001/XMLSchema#decimal>
+~ 763  Lednice-Valtice Cultural Landscape
+      - site/763  <http://dbpedia.org/ontology/areaTotal>  "143200000.0"^^<http://www.w3.org/2001/XMLSchema#decimal>
+      - site/763  <http://www.w3.org/2003/01/geo/wgs84_pos#lat>  "48.77583"^^<http://www.w3.org/2001/XMLSchema#decimal>
+      - site/763  <http://www.w3.org/2003/01/geo/wgs84_pos#long>  "16.775"^^<http://www.w3.org/2001/XMLSchema#decimal>
+      + site/763  <http://dbpedia.org/ontology/areaTotal>  "143985000.0"^^<http://www.w3.org/2001/XMLSchema#decimal>
+      + site/763  <http://www.w3.org/2003/01/geo/wgs84_pos#lat>  "48.7411194444"^^<http://www.w3.org/2001/XMLSchema#decimal>
+      + site/763  <http://www.w3.org/2003/01/geo/wgs84_pos#long>  "16.7557944444"^^<http://www.w3.org/2001/XMLSchema#decimal>
+~ 788  Early Christian Monuments of Ravenna
+      - site/788  <http://dbpedia.org/ontology/areaTotal>  "13200.0"^^<http://www.w3.org/2001/XMLSchema#decimal>
+      + site/788  <http://dbpedia.org/ontology/areaTotal>  "12720.0"^^<http://www.w3.org/2001/XMLSchema#decimal>
+~ 789  Historic Centre of the City of Pienza
+      - site/789  <http://dbpedia.org/ontology/areaTotal>  "44100.0"^^<http://www.w3.org/2001/XMLSchema#decimal>
+      + site/789  <http://dbpedia.org/ontology/areaTotal>  "44700.0"^^<http://www.w3.org/2001/XMLSchema#decimal>
+~ 795  Maritime Greenwich
+      - site/795  <http://dbpedia.org/ontology/areaTotal>  "1095000.0"^^<http://www.w3.org/2001/XMLSchema#decimal>
+      ~ site/795  <http://purl.org/dc/terms/description>@es
+          was: Situadas al sur del Atlántico,…
+          now: El conjunto de edificios de Gr…
+      + site/795  <http://dbpedia.org/ontology/areaTotal>  "1094700.0"^^<http://www.w3.org/2001/XMLSchema#decimal>
+~ 800  Mount Kenya National Park/Natural Forest
+      - site/800  <http://dbpedia.org/ontology/areaTotal>  "2023340000.0"^^<http://www.w3.org/2001/XMLSchema#decimal>
+      - site/800  <http://schema.org/version>  "2"^^<http://www.w3.org/2001/XMLSchema#integer>
+      - site/800  <http://www.w3.org/2003/01/geo/wgs84_pos#lat>  "-0.155"^^<http://www.w3.org/2001/XMLSchema#decimal>
+      - site/800  <http://www.w3.org/2003/01/geo/wgs84_pos#long>  "37.3155555556"^^<http://www.w3.org/2001/XMLSchema#decimal>
+      + site/800  <http://dbpedia.org/ontology/areaTotal>  "2177110000.0"^^<http://www.w3.org/2001/XMLSchema#decimal>
+~ 805  San Millán Yuso and Suso Monasteries
+      - site/805  <http://dbpedia.org/ontology/areaTotal>  "190100.0"^^<http://www.w3.org/2001/XMLSchema#decimal>
+      + site/805  <http://dbpedia.org/ontology/areaTotal>  "192500.0"^^<http://www.w3.org/2001/XMLSchema#decimal>
+~ 811  Old Town of Lijiang
+      - site/811  <http://dbpedia.org/ontology/areaTotal>  "1456000.0"^^<http://www.w3.org/2001/XMLSchema#decimal>
+      + site/811  <http://dbpedia.org/ontology/areaTotal>  "1365000.0"^^<http://www.w3.org/2001/XMLSchema#decimal>
+~ 828  Historic Centre of Urbino
+      - site/828  <http://dbpedia.org/ontology/areaTotal>  "292300.0"^^<http://www.w3.org/2001/XMLSchema#decimal>
+      + site/828  <http://dbpedia.org/ontology/areaTotal>  "291300.0"^^<http://www.w3.org/2001/XMLSchema#decimal>
+~ 829  Archaeological Areas of Pompei, Herculaneum and Torre Annunziata
+      - site/829  <http://www.w3.org/2003/01/geo/wgs84_pos#lat>  "40.75"^^<http://www.w3.org/2001/XMLSchema#decimal>
+      - site/829  <http://www.w3.org/2003/01/geo/wgs84_pos#long>  "14.48333333"^^<http://www.w3.org/2001/XMLSchema#decimal>
+~ 850  Ouadi Qadisha (the Holy Valley) and the Forest of the Cedars of God (Horsh Arz el-Rab)
+      - site/850  <http://dbpedia.org/ontology/areaTotal>  "17202000.0"^^<http://www.w3.org/2001/XMLSchema#decimal>
+      + site/850  <http://dbpedia.org/ontology/areaTotal>  "12821800.0"^^<http://www.w3.org/2001/XMLSchema#decimal>
+~ 852  Historic Centre of Riga
+      - site/852  <http://dbpedia.org/ontology/areaTotal>  "4383000.0"^^<http://www.w3.org/2001/XMLSchema#decimal>
+      + site/852  <http://dbpedia.org/ontology/areaTotal>  "4301700.0"^^<http://www.w3.org/2001/XMLSchema#decimal>
+~ 868  Routes of Santiago de Compostela in France
+      - site/868  <http://dbpedia.org/ontology/areaTotal>  "972100.0"^^<http://www.w3.org/2001/XMLSchema#decimal>
+      - site/868  <http://www.w3.org/2003/01/geo/wgs84_pos#lat>  "45.18405556"^^<http://www.w3.org/2001/XMLSchema#decimal>
+      - site/868  <http://www.w3.org/2003/01/geo/wgs84_pos#long>  "0.722944444"^^<http://www.w3.org/2001/XMLSchema#decimal>
+      + site/868  <http://dbpedia.org/ontology/areaTotal>  "1009066.0"^^<http://www.w3.org/2001/XMLSchema#decimal>
+      + site/868  <http://www.w3.org/2003/01/geo/wgs84_pos#lat>  "48.8579722222"^^<http://www.w3.org/2001/XMLSchema#decimal>
+      + site/868  <http://www.w3.org/2003/01/geo/wgs84_pos#long>  "2.3489166667"^^<http://www.w3.org/2001/XMLSchema#decimal>
+~ 870  Historic Monuments of Ancient Nara
+      - site/870  <http://dbpedia.org/ontology/areaTotal>  "6170000.0"^^<http://www.w3.org/2001/XMLSchema#decimal>
+      + site/870  <http://dbpedia.org/ontology/areaTotal>  "6169000.0"^^<http://www.w3.org/2001/XMLSchema#decimal>
+~ 897  Wartburg Castle
+      + site/897  <http://dbpedia.org/ontology/areaTotal>  "273000.0"^^<http://www.w3.org/2001/XMLSchema#decimal>
+~ 914  iSimangaliso Wetland Park – Maputo National Park
+      - site/914  <http://dbpedia.org/ontology/areaTotal>  "3974710000.0"^^<http://www.w3.org/2001/XMLSchema#decimal>
+      ~ site/914  <http://purl.org/dc/terms/description>@fr
+          was: Le Parc de la zone humide d’iS…
+          now: Ce vaste bien transfrontalier,…
+      ~ site/914  <http://purl.org/dc/terms/description>@en
+          was: The iSimangaliso Wetland Park – …
+          now: This large and ecologically dive…
+      + site/914  <http://dbpedia.org/ontology/areaTotal>  "3974030000.0"^^<http://www.w3.org/2001/XMLSchema#decimal>
+~ 931  City of Graz – Historic Centre and Schloss Eggenberg
+      - site/931  <http://dbpedia.org/ontology/areaTotal>  "910940.0"^^<http://www.w3.org/2001/XMLSchema#decimal>
+      - site/931  <http://schema.org/version>  "2"^^<http://www.w3.org/2001/XMLSchema#integer>
+      - site/931  <http://www.w3.org/2003/01/geo/wgs84_pos#lat>  "47.0730555556"^^<http://www.w3.org/2001/XMLSchema#decimal>
+      - site/931  <http://www.w3.org/2003/01/geo/wgs84_pos#long>  "15.4386111111"^^<http://www.w3.org/2001/XMLSchema#decimal>
+      + site/931  <http://dbpedia.org/ontology/areaTotal>  "910800.0"^^<http://www.w3.org/2001/XMLSchema#decimal>
+~ 937  Península Valdés
+      - site/937  <http://dbpedia.org/ontology/areaTotal>  "3600000000.0"^^<http://www.w3.org/2001/XMLSchema#decimal>
+      + site/937  <http://dbpedia.org/ontology/areaTotal>  "8261220000.0"^^<http://www.w3.org/2001/XMLSchema#decimal>
+~ 940  Historic Inner City of Paramaribo
+      + danger/940-1  <http://purl.org/dc/terms/subject>  <http://vocabularies.unesco.org/thesaurus/concept448>
+      + danger/940-1  <http://purl.org/dc/terms/temporal>  "2026/.."
+      + danger/940-1  <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  <http://www.cidoc-crm.org/cidoc-crm/E5_Event>
+      + site/940  <http://www.cidoc-crm.org/cidoc-crm/P12i_was_present_at>  <https://w3id.org/whs/danger/940-1>
+~ 948  Hoi An Ancient Town
+      + site/948  <http://schema.org/sameAs>  <http://www.wikidata.org/entity/Q5965459>
+~ 951  Phong Nha-Ke Bang National Park and Hin Nam No National Park
+      ~ site/951  <http://purl.org/dc/terms/description>@en
+          was: The Phong Nha-Ke Bang National P…
+          now: This transboundary property, loc…
+      ~ site/951  <http://purl.org/dc/terms/description>@fr
+          was: Le site Parc national de Phong…
+          now: Ce bien transfrontalier, situé…
+~ 960  Monastery of Geghard and the Upper Azat Valley
+      - site/960  <http://dbpedia.org/ontology/areaTotal>  "27000.0"^^<http://www.w3.org/2001/XMLSchema#decimal>
+      + site/960  <http://dbpedia.org/ontology/areaTotal>  "29700.0"^^<http://www.w3.org/2001/XMLSchema#decimal>
+~ 968  Agricultural Landscape of Southern Öland
+      - site/968  <http://dbpedia.org/ontology/areaTotal>  "563230000.0"^^<http://www.w3.org/2001/XMLSchema#decimal>
+      + site/968  <http://dbpedia.org/ontology/areaTotal>  "562860000.0"^^<http://www.w3.org/2001/XMLSchema#decimal>
+~ 984  Blaenavon Industrial Landscape
+      - site/984  <http://dbpedia.org/ontology/areaTotal>  "32900000.0"^^<http://www.w3.org/2001/XMLSchema#decimal>
+      + site/984  <http://dbpedia.org/ontology/areaTotal>  "33100000.0"^^<http://www.w3.org/2001/XMLSchema#decimal>
+~ 995  Jesuit Block and Estancias of Córdoba
+      + site/995  <http://schema.org/sameAs>  <http://www.wikidata.org/entity/Q837642>
+~ 1007  Cape Floral Region Protected Areas
+      - site/1007  <http://dbpedia.org/ontology/areaTotal>  "10947420000.0"^^<http://www.w3.org/2001/XMLSchema#decimal>
+      - site/1007  <http://schema.org/version>  "2"^^<http://www.w3.org/2001/XMLSchema#integer>
+~ 1013  Gunung Mulu National Park
+      - site/1013  <http://dbpedia.org/ontology/areaTotal>  "528640000.0"^^<http://www.w3.org/2001/XMLSchema#decimal>
+      + site/1013  <http://dbpedia.org/ontology/areaTotal>  "528650000.0"^^<http://www.w3.org/2001/XMLSchema#decimal>
+~ 1018  Ephesus
+      + site/1018  <http://schema.org/sameAs>  <http://www.wikidata.org/entity/Q64699469>
+~ 1021  Tsodilo
+      ~ site/1021  <http://purl.org/dc/terms/description>@es
+          was: …veces el ”Louvre del desierto“, Tsodilo cuenta con una de l…
+          now: …veces el ”Louvre del desierto“, Tsodilo cuenta con una de la…
+~ 1024  Late Baroque Towns of the Val di Noto (South-Eastern Sicily)
+      ~ site/1024  <http://purl.org/dc/terms/description>@zh
+          was: 维琴查城于公元前2世纪修建在意大利北部，在威尼斯人的统治下，…
+          now: 西西里岛东南部的八座城镇——卡尔塔吉罗内、米利泰洛瓦尔迪卡塔…
+~ 1026  Val d'Orcia
+      - site/1026  <http://dbpedia.org/ontology/areaTotal>  "611879609.0"^^<http://www.w3.org/2001/XMLSchema#decimal>
+      + site/1026  <http://dbpedia.org/ontology/areaTotal>  "611879600.0"^^<http://www.w3.org/2001/XMLSchema#decimal>
+~ 1028  Saltaire
+      - site/1028  <http://dbpedia.org/ontology/areaTotal>  "200000.0"^^<http://www.w3.org/2001/XMLSchema#decimal>
+      + site/1028  <http://dbpedia.org/ontology/areaTotal>  "285000.0"^^<http://www.w3.org/2001/XMLSchema#decimal>
+~ 1029  Dorset and East Devon Coast
+      - site/1029  <http://dbpedia.org/ontology/areaTotal>  "25500000.0"^^<http://www.w3.org/2001/XMLSchema#decimal>
+      - site/1029  <http://www.w3.org/2003/01/geo/wgs84_pos#lat>  "50.70555556"^^<http://www.w3.org/2001/XMLSchema#decimal>
+      - site/1029  <http://www.w3.org/2003/01/geo/wgs84_pos#long>  "-2.989888889"^^<http://www.w3.org/2001/XMLSchema#decimal>
+      + site/1029  <http://dbpedia.org/ontology/areaTotal>  "25650700.0"^^<http://www.w3.org/2001/XMLSchema#decimal>
+~ 1031  Historic Centre of Guimarães and Couros Zone
+      - site/1031  <http://purl.org/dc/terms/title>  "吉马良斯历史中心与库鲁斯区[拓界"@zh
+      + site/1031  <http://purl.org/dc/terms/title>  "吉马良斯历史中心与库鲁斯区["@zh
+~ 1033  Historic Centre of Vienna
+      - danger/1033-1  <http://purl.org/dc/terms/temporal>  "2017/.."
+      + danger/1033-1  <http://purl.org/dc/terms/temporal>  "2017/2026"
+~ 1054  Churches of Peace in Jawor and Świdnica
+      - site/1054  <http://dbpedia.org/ontology/areaTotal>  "2300.0"^^<http://www.w3.org/2001/XMLSchema#decimal>
+      + site/1054  <http://dbpedia.org/ontology/areaTotal>  "2900.0"^^<http://www.w3.org/2001/XMLSchema#decimal>
+~ 1063  Tokaj Wine Region Historic Cultural Landscape
+      - site/1063  <http://dbpedia.org/ontology/areaTotal>  "132550000.0"^^<http://www.w3.org/2001/XMLSchema#decimal>
+      + site/1063  <http://dbpedia.org/ontology/areaTotal>  "134420000.0"^^<http://www.w3.org/2001/XMLSchema#decimal>
+~ 1068  Sacri Monti of Piedmont and Lombardy
+      ~ site/1068  <http://purl.org/dc/terms/description>@fr
+          was: he nine Sacri Monti (Sacred Mo…
+          now: Les neuf Sacri Monti (Montagne…
+~ 1079  Franciscan Missions in the Sierra Gorda of Querétaro
+      - site/1079  <http://dbpedia.org/ontology/areaTotal>  "1037000.0"^^<http://www.w3.org/2001/XMLSchema#decimal>
+      + site/1079  <http://dbpedia.org/ontology/areaTotal>  "1037300.0"^^<http://www.w3.org/2001/XMLSchema#decimal>
+~ 1083  Three Parallel Rivers of Yunnan Protected Areas
+      ~ site/1083  <http://purl.org/dc/terms/description>@ru
+          was: Этот исторический парковый лан…
+          now: Объект площадью 1,7 млн гектар…
+      - site/1083  <http://purl.org/dc/terms/title>  "Национальный парк «Три параллельные реки», провинция Юньнань"@ru
+      + site/1083  <http://purl.org/dc/terms/title>  "Охраняемые территории трёх параллельных рек провинции Юньнань"@ru
+~ 1121  Coffee Cultural Landscape of Colombia
+      - site/1121  <http://schema.org/sameAs>  <http://www.wikidata.org/entity/Q27960>
+      + site/1121  <http://schema.org/sameAs>  <http://www.wikidata.org/entity/Q18417667>
+~ 1140  Koutammakou, the Land of the Batammariba
+      - site/1140  <http://purl.org/dc/terms/title>  "كوتاماكو، وطن باتاماريبا [توسيع موقع"@ar
+      + site/1140  <http://purl.org/dc/terms/title>  "كوتاماكو، وطن باتاماريبا"@ar
+~ 1158  Etruscan Necropolises of Cerveteri and Tarquinia
+      - site/1158  <http://dbpedia.org/ontology/areaTotal>  "3269300.0"^^<http://www.w3.org/2001/XMLSchema#decimal>
+      + site/1158  <http://dbpedia.org/ontology/areaTotal>  "3342500.0"^^<http://www.w3.org/2001/XMLSchema#decimal>
+~ 1165  Centennial Hall in Wrocław
+      - site/1165  <http://dbpedia.org/ontology/areaTotal>  "366900.0"^^<http://www.w3.org/2001/XMLSchema#decimal>
+      + site/1165  <http://dbpedia.org/ontology/areaTotal>  "375400.0"^^<http://www.w3.org/2001/XMLSchema#decimal>
+~ 1182  Islands and Protected Areas of the Gulf of California
+      ~ site/1182  <http://purl.org/dc/terms/description>@ar
+          was: ÙŠØÙˆÙŠ Ø§Ù„Ù…ÙˆÙ‚Ø¹ 244 Ø¬Ø²Ù…
+          now: ترمز مجموعة المباني الواقعة في…
+      - site/1182  <http://purl.org/dc/terms/title>  "Islas y Ã¡reas protegidas del Golfo de California"@es
+      + site/1182  <http://purl.org/dc/terms/title>  "Islas y áreas protegidas del Golfo de California"@es
+~ 1201  Mount Mulanje Cultural Landscape
+      - site/1201  <http://dbpedia.org/ontology/areaTotal>  "895490000.0"^^<http://www.w3.org/2001/XMLSchema#decimal>
+      + site/1201  <http://dbpedia.org/ontology/areaTotal>  "895491800.0"^^<http://www.w3.org/2001/XMLSchema#decimal>
+~ 1208  Bam and its Cultural Landscape
+      + site/1208  <http://dbpedia.org/ontology/areaTotal>  "27612000.0"^^<http://www.w3.org/2001/XMLSchema#decimal>
+~ 1211  Genoa: Le Strade Nuove and the system of the Palazzi dei Rolli
+      - site/1211  <http://dbpedia.org/ontology/areaTotal>  "157770.0"^^<http://www.w3.org/2001/XMLSchema#decimal>
+      - site/1211  <http://www.w3.org/2003/01/geo/wgs84_pos#lat>  "44.4122222222"^^<http://www.w3.org/2001/XMLSchema#decimal>
+      - site/1211  <http://www.w3.org/2003/01/geo/wgs84_pos#long>  "8.9311111111"^^<http://www.w3.org/2001/XMLSchema#decimal>
+      + site/1211  <http://dbpedia.org/ontology/areaTotal>  "157700.0"^^<http://www.w3.org/2001/XMLSchema#decimal>
+      + site/1211  <http://www.w3.org/2003/01/geo/wgs84_pos#lat>  "44.412"^^<http://www.w3.org/2001/XMLSchema#decimal>
+      + site/1211  <http://www.w3.org/2003/01/geo/wgs84_pos#long>  "8.93"^^<http://www.w3.org/2001/XMLSchema#decimal>
+~ 1215  Cornwall and West Devon Mining Landscape
+      - site/1215  <http://dbpedia.org/ontology/areaTotal>  "197190000.0"^^<http://www.w3.org/2001/XMLSchema#decimal>
+      + site/1215  <http://dbpedia.org/ontology/areaTotal>  "197094000.0"^^<http://www.w3.org/2001/XMLSchema#decimal>
+~ 1217  Vizcaya Bridge
+      - site/1217  <http://dbpedia.org/ontology/areaTotal>  "8595.0"^^<http://www.w3.org/2001/XMLSchema#decimal>
+      + site/1217  <http://dbpedia.org/ontology/areaTotal>  "10800.0"^^<http://www.w3.org/2001/XMLSchema#decimal>
+~ 1224  Temple of Preah Vihear
+      - site/1224  <http://www.w3.org/2003/01/geo/wgs84_pos#lat>  "14.3883333333"^^<http://www.w3.org/2001/XMLSchema#decimal>
+      - site/1224  <http://www.w3.org/2003/01/geo/wgs84_pos#long>  "104.6838888889"^^<http://www.w3.org/2001/XMLSchema#decimal>
+      + site/1224  <http://www.w3.org/2003/01/geo/wgs84_pos#lat>  "14.390841"^^<http://www.w3.org/2001/XMLSchema#decimal>
+      + site/1224  <http://www.w3.org/2003/01/geo/wgs84_pos#long>  "104.680325"^^<http://www.w3.org/2001/XMLSchema#decimal>
+~ 1225  Ruins of Loropéni
+      - site/1225  <http://www.w3.org/2003/01/geo/wgs84_pos#lat>  "10.25"^^<http://www.w3.org/2001/XMLSchema#decimal>
+      - site/1225  <http://www.w3.org/2003/01/geo/wgs84_pos#long>  "-3.5833333333"^^<http://www.w3.org/2001/XMLSchema#decimal>
+      + site/1225  <http://www.w3.org/2003/01/geo/wgs84_pos#lat>  "10.2500229431"^^<http://www.w3.org/2001/XMLSchema#decimal>
+      + site/1225  <http://www.w3.org/2003/01/geo/wgs84_pos#long>  "-3.5833384934"^^<http://www.w3.org/2001/XMLSchema#decimal>
+~ 1239  Berlin Modernism Housing Estates
+      - site/1239  <http://dbpedia.org/ontology/areaTotal>  "881000.0"^^<http://www.w3.org/2001/XMLSchema#decimal>
+      ~ site/1239  <http://purl.org/dc/terms/description>@ru
+          was: Это шесть районов жилой застро…
+          now: Вальдзидлунг-Целендорф (лесное…
+      - site/1239  <http://purl.org/dc/terms/description>  "يتألف الموقع من ستة ممتلكات سكنية تشهد على سياسات الإسكان المبتكرة ب…
+      ~ site/1239  <http://purl.org/dc/terms/description>@fr
+          was: Les Cités du style moderne de Be…
+          now: Le bien en série comprend sept e…
+      ~ site/1239  <http://purl.org/dc/terms/description>@en
+          was: Berlin Modernism Housing Estat…
+          now: The serial property comprises …
+      ~ site/1239  <http://purl.org/dc/terms/description>@es
+          was: Este sitio comprende seis inmu…
+          now: Waldsiedlung Zehlendorf (domin…
+      - site/1239  <http://purl.org/dc/terms/title>  "الممتلكات السكنية ذات الأسلوب البرليني الحديث"@ar
+      - site/1239  <http://www.w3.org/2003/01/geo/wgs84_pos#lat>  "52.4483333333"^^<http://www.w3.org/2001/XMLSchema#decimal>
+      - site/1239  <http://www.w3.org/2003/01/geo/wgs84_pos#long>  "13.45"^^<http://www.w3.org/2001/XMLSchema#decimal>
+      + site/1239  <http://dbpedia.org/ontology/areaTotal>  "1378000.0"^^<http://www.w3.org/2001/XMLSchema#decimal>
+      + site/1239  <http://purl.org/dc/terms/date>  "2026"
+      + site/1239  <http://purl.org/dc/terms/description>  "柏林的采伦多夫森林住宅区建于1926-1932年，是德国规模最大的现代主义住宅区之一。该住宅区由多层公寓建筑、联排独栋住宅、零售商铺、设…
+      + site/1239  <http://purl.org/dc/terms/title>  "柏林现代主义住宅区"@zh
+~ 1260  Mehmed Paša Sokolović Bridge in Višegrad
+      ~ site/1260  <http://purl.org/dc/terms/description>@es
+          was: …oca Sinan, arquitecto del sultí¡n, por orden del gran visir …
+          now: …oca Sinan, arquitecto del sultán, por orden del gran visir M…
+      - site/1260  <http://purl.org/dc/terms/title>  "Puente de Mehmed Pacha SokoloviÄ‡ en Visegrado"@es
+      + site/1260  <http://purl.org/dc/terms/title>  "Puente de Mehmed Pacha Sokolović en Visegrado"@es
+~ 1287  Mantua and Sabbioneta
+      - site/1287  <http://dbpedia.org/ontology/areaTotal>  "2354300.0"^^<http://www.w3.org/2001/XMLSchema#decimal>
+      + site/1287  <http://dbpedia.org/ontology/areaTotal>  "2350000.0"^^<http://www.w3.org/2001/XMLSchema#decimal>
+~ 1303  Pontcysyllte Aqueduct and Canal
+      - site/1303  <http://dbpedia.org/ontology/areaTotal>  "1050000.0"^^<http://www.w3.org/2001/XMLSchema#decimal>
+      + site/1303  <http://dbpedia.org/ontology/areaTotal>  "1030000.0"^^<http://www.w3.org/2001/XMLSchema#decimal>
+~ 1312  Tower of Hercules
+      - site/1312  <http://dbpedia.org/ontology/areaTotal>  "2330000.0"^^<http://www.w3.org/2001/XMLSchema#decimal>
+      + site/1312  <http://dbpedia.org/ontology/areaTotal>  "861200.0"^^<http://www.w3.org/2001/XMLSchema#decimal>
+~ 1360  Nord-Pas de Calais Mining Basin
+      ~ site/1360  <https://w3id.org/whs/terms/justification>@fr
+          was: Le bien proposé pour inscripti…
+          now: Sur une étendue de 120 kilomèt…
+~ 1390  Vineyard Landscape of Piedmont: Langhe-Roero and Monferrato
+      - site/1390  <http://dbpedia.org/ontology/areaTotal>  "107890000.0"^^<http://www.w3.org/2001/XMLSchema#decimal>
+      + site/1390  <http://dbpedia.org/ontology/areaTotal>  "107853300.0"^^<http://www.w3.org/2001/XMLSchema#decimal>
+~ 1411  Ancient City of Tauric Chersonese and its Chora
+      - site/1411  <http://schema.org/sameAs>  <http://www.wikidata.org/entity/Q64532917>
+      + danger/1411-1  <http://purl.org/dc/terms/subject>  <http://vocabularies.unesco.org/thesaurus/concept8105>
+      + danger/1411-1  <http://purl.org/dc/terms/temporal>  "2026/.."
+      + danger/1411-1  <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>  <http://www.cidoc-crm.org/cidoc-crm/E5_Event>
+      + site/1411  <http://schema.org/sameAs>  <http://www.wikidata.org/entity/Q17990810>
+      + site/1411  <http://www.cidoc-crm.org/cidoc-crm/P12i_was_present_at>  <https://w3id.org/whs/danger/1411-1>
+~ 1457  Pergamon and its Multi-Layered Cultural Landscape
+      + site/1457  <http://schema.org/sameAs>  <http://www.wikidata.org/entity/Q64705007>
+~ 1485  The Forth Bridge
+      - site/1485  <http://dbpedia.org/ontology/areaTotal>  "75000.0"^^<http://www.w3.org/2001/XMLSchema#decimal>
+      + site/1485  <http://dbpedia.org/ontology/areaTotal>  "50000.0"^^<http://www.w3.org/2001/XMLSchema#decimal>
+~ 1490  Western Tien-Shan
+      - site/1490  <http://dbpedia.org/ontology/areaTotal>  "5281776000.0"^^<http://www.w3.org/2001/XMLSchema#decimal>
+      + site/1490  <http://dbpedia.org/ontology/areaTotal>  "5031229000.0"^^<http://www.w3.org/2001/XMLSchema#decimal>
+~ 1507  Phu Phrabat, a testimony to the Sīma stone tradition of the Dvaravati period
+      + site/1507  <http://schema.org/sameAs>  <http://www.wikidata.org/entity/Q127935365>
+~ 1570  Kakatiya Rudreshwara (Ramappa) Temple, Telangana
+      - site/1570  <http://dbpedia.org/ontology/areaTotal>  "59300.0"^^<http://www.w3.org/2001/XMLSchema#decimal>
+      + site/1570  <http://dbpedia.org/ontology/areaTotal>  "78400.0"^^<http://www.w3.org/2001/XMLSchema#decimal>
+~ 1571  Le Colline del Prosecco di Conegliano e Valdobbiadene
+      - site/1571  <http://dbpedia.org/ontology/areaTotal>  "203342000.0"^^<http://www.w3.org/2001/XMLSchema#decimal>
+      - site/1571  <http://purl.org/dc/terms/title>  "<تلال بروسيكو دي كونجليانو وفالدوبياديني"@ar
+      + site/1571  <http://dbpedia.org/ontology/areaTotal>  "91912000.0"^^<http://www.w3.org/2001/XMLSchema#decimal>
+      + site/1571  <http://purl.org/dc/terms/title>  "تلال بروسيكو دي كونجليانو وفالدوبياديني"@ar
+~ 1591  Getbol, Korean Tidal Flats
+      - site/1591  <http://dbpedia.org/ontology/areaTotal>  "1284110000.0"^^<http://www.w3.org/2001/XMLSchema#decimal>
+      ~ site/1591  <http://purl.org/dc/terms/description>@ru
+          was: Расположенный в восточной част…
+          now: Объект включает разнообразную …
+      ~ site/1591  <http://purl.org/dc/terms/description>@ar
+          was: يتألف الموقع، الكائن في البحر الأصفر…
+          now: يتألف هذا الموقع من نظم إيكولوجية مت…
+      ~ site/1591  <http://purl.org/dc/terms/description>@es
+          was: Situado en el litoral sudoccid…
+          now: El bien comprende un sistema d…
+      ~ site/1591  <http://purl.org/dc/terms/description>@fr
+          was: Situé sur le littoral oriental…
+          now: Le bien comprend six éléments …
+      ~ site/1591  <http://purl.org/dc/terms/description>@zh
+          was: 该遗产地位于黄海东部的韩国西南和南部海岸，由舒川、高敞、新安和宝城…
+          now: 该遗产位于黄海东部，由韩国西南部、南部、西部海岸的多种滩涂生态系统…
+      ~ site/1591  <http://purl.org/dc/terms/description>@en
+          was: Situated in the eastern Yellow…
+          now: The property comprises six com…
+      - site/1591  <http://purl.org/dc/terms/title>  "“Getbol”, planicie intermareal coreana"@es
+      - site/1591  <http://www.w3.org/2003/01/geo/wgs84_pos#lat>  "34.8288222222"^^<http://www.w3.org/2001/XMLSchema#decimal>
+      - site/1591  <http://www.w3.org/2003/01/geo/wgs84_pos#long>  "126.1044444444"^^<http://www.w3.org/2001/XMLSchema#decimal>
+      + site/1591  <http://dbpedia.org/ontology/areaTotal>  "1563860000.0"^^<http://www.w3.org/2001/XMLSchema#decimal>
+      + site/1591  <http://purl.org/dc/terms/date>  "2026"
+      + site/1591  <http://purl.org/dc/terms/title>  "غيتبول، مسطحات المدِّ والجزر الكورية"@ar
+      + site/1591  <http://purl.org/dc/terms/title>  "Getbol, planicie intermareal coreana"@es
+~ 1606  Migratory Bird Sanctuaries along the Coast of Yellow Sea-Bohai Gulf of China
+      - site/1606  <http://dbpedia.org/ontology/areaTotal>  "2897109400.0"^^<http://www.w3.org/2001/XMLSchema#decimal>
+      ~ site/1606  <http://purl.org/dc/terms/description>@en
+          was: The Migratory Bird Sanctuaries…
+          now: Inscribed through Phase I (201…
+      ~ site/1606  <http://purl.org/dc/terms/description>@fr
+          was: Les Sanctuaires d’oiseaux migr…
+          now: Inscrits dans le cadre de la p…
+      - site/1606  <http://www.w3.org/2003/01/geo/wgs84_pos#lat>  "31.5129166667"^^<http://www.w3.org/2001/XMLSchema#decimal>
+      - site/1606  <http://www.w3.org/2003/01/geo/wgs84_pos#long>  "121.9993888889"^^<http://www.w3.org/2001/XMLSchema#decimal>
+      + site/1606  <http://dbpedia.org/ontology/areaTotal>  "2925143500.0"^^<http://www.w3.org/2001/XMLSchema#decimal>
+~ 1608  Frontiers of the Roman Empire – The Danube Limes (Western Segment)
+      - site/1608  <http://dbpedia.org/ontology/areaTotal>  "8217474.0"^^<http://www.w3.org/2001/XMLSchema#decimal>
+      - site/1608  <http://www.w3.org/2003/01/geo/wgs84_pos#lat>  "48.1151944444"^^<http://www.w3.org/2001/XMLSchema#decimal>
+      - site/1608  <http://www.w3.org/2003/01/geo/wgs84_pos#long>  "16.8613888889"^^<http://www.w3.org/2001/XMLSchema#decimal>
+      + site/1608  <http://dbpedia.org/ontology/areaTotal>  "8217480.0"^^<http://www.w3.org/2001/XMLSchema#decimal>
+~ 1657  Volcanoes and Forests of Mount Pelée and the Pitons of Northern Martinique
+      ~ site/1657  <http://purl.org/dc/terms/description>@ar
+          was: يضم خليج هالونغ، في خليج تونكي…
+          now: عام 1902 الحدث البركاني الأكثر…
+      - site/1657  <http://purl.org/dc/terms/title>  "فييت نام - خليج هالونغ – أرخبيل كاتبا [توسيع مساحة"@ar
+      + site/1657  <http://purl.org/dc/terms/title>  "براكين وغابات جبل بيليه وقمم شمال مارتينيك"@ar
+~ 1704  Wixárika Route through Sacred Sites to Wirikuta (Tatehuarí Huajuyé)
+      ~ site/1704  <http://purl.org/dc/terms/description>@fr
+          was: …tis sur plus de 500 kilomètres La Route des Huichols est un …
+          now: …tis sur plus de 500 kilomètres, la Route de Wixárika est un …
+      ~ site/1704  <http://purl.org/dc/terms/description>@es
+          was: La Ruta Huichol es una serie de 20 enc…
+          now: La Ruta Wixárika es una serie de 20 en…
+      ~ site/1704  <http://purl.org/dc/terms/description>@en
+          was: The Huichol Route is a serial prop…
+          now: The Wixárika Route is a serial pro…
+      ~ site/1704  <http://purl.org/dc/terms/description>@zh
+          was: 惠乔尔（Huichol）圣地之路串联起墨西哥中北部5州的20…
+          now: 维哈里卡（Wixárika）圣地之路串联起墨西哥中北部5州的…
+      - site/1704  <http://purl.org/dc/terms/title>  "通往惠里库塔的惠乔尔圣地之路（我们的祖火之路）"@zh
+      + site/1704  <http://purl.org/dc/terms/title>  "通往维里库塔的维哈里卡圣地之路（我们的祖火之路）"@zh
+~ 1708  Via Appia. Regina Viarum
+      - site/1708  <http://dbpedia.org/ontology/areaTotal>  "46399200.0"^^<http://www.w3.org/2001/XMLSchema#decimal>
+      ~ site/1708  <http://purl.org/dc/terms/description>@ar
+          was: أُنشئ معظم هذا المجمَّع في الق…
+          now: يمتدّ طريق أبّيا على مسافة تزي…
+      - site/1708  <http://purl.org/dc/terms/title>  "مجمَّع الإقامة في شويرن"@ar
+      + site/1708  <http://dbpedia.org/ontology/areaTotal>  "49508400.0"^^<http://www.w3.org/2001/XMLSchema#decimal>
+      + site/1708  <http://purl.org/dc/terms/title>  "طريق أبّيا. ملكة الطرق"@ar
+~ 1709  Murujuga Cultural Landscape
+      - site/1709  <http://dbpedia.org/ontology/areaTotal>  "998810.0"^^<http://www.w3.org/2001/XMLSchema#decimal>
+      ~ site/1709  <http://purl.org/dc/terms/description>@en
+          was: Murujuga is a landscape of ancient rocks loc…
+          now: Murujuga is a deeply storied land and seasca…
+      ~ site/1709  <http://purl.org/dc/terms/description>@fr
+          was: Murujuga est un paysage rocheux ancien situé dans le n…
+          now: Murujuga est un paysage terrestre et maritime riche en…
+      + site/1709  <http://dbpedia.org/ontology/areaTotal>  "998810000.0"^^<http://www.w3.org/2001/XMLSchema#decimal>
+~ 1716  Hegmataneh
+      + site/1716  <http://dbpedia.org/ontology/areaTotal>  "278000.0"^^<http://www.w3.org/2001/XMLSchema#decimal>
+~ 1726  The Palaces of King Ludwig II of Bavaria: Neuschwanstein, Linderhof, Schachen and Herrenchiemsee
+      ~ site/1726  <http://purl.org/dc/terms/description>@zh
+          was: …亚阿尔卑斯地区4处宏伟宫殿建筑群，由路德维希二世国王于1864-1886年兴建，作为个人静修与畅想的避世之所，反映了浪漫…
+          now: …亚阿尔卑斯地区4处宏伟宫殿建筑群，由路德维希二世国王于1868-1886年兴建，作为个人静修与畅想的避世之所，反映了浪漫…
+      ~ site/1726  <http://purl.org/dc/terms/description>@en
+          was: …der King Ludwig II between 1864 and 1886. Designed as person…
+          now: …der King Ludwig II between 1868 and 1886. Designed as person…
+      ~ site/1726  <http://purl.org/dc/terms/description>@ru
+          was: …в регионе Баварских Альп с 1864 по 1886 год. Они задумывалис…
+          now: …в регионе Баварских Альп с 1868 по 1886 год. Они задумывалис…
+      ~ site/1726  <http://purl.org/dc/terms/description>@es
+          was: …l reinado de Luis II entre 1864 y 1886. Diseñados como retir…
+          now: …l reinado de Luis II entre 1868 y 1886. Diseñados como retir…
+      ~ site/1726  <http://purl.org/dc/terms/description>@fr
+          was: …oi Louis II de Bavière, de 1864 à 1886. Conçus comme des lie…
+          now: …oi Louis II de Bavière, de 1868 à 1886. Conçus comme des lie…
+      ~ site/1726  <http://purl.org/dc/terms/description>@ar
+          was: …لك لودفيغ الثاني بين عامَي 1864 و1886. ونظراً إلى تصميمها لت…
+          now: …لك لودفيغ الثاني بين عامَي 1868 و1886. ونظراً إلى تصميمها لت…
+~ 1730  Funerary Tradition in the Prehistory of Sardinia – The domus de janas
+      + site/1730  <http://dbpedia.org/ontology/areaTotal>  "1555600.0"^^<http://www.w3.org/2001/XMLSchema#decimal>
+~ 1732  Yen Tu-Vinh Nghiem-Con Son, Kiep Bac Complex of Monuments and Landscapes
+      ~ site/1732  <http://purl.org/dc/terms/description>@en
+          was: The property comprises 20 sites across forested mount…
+          now: The property comprises 12 sites across forested mount…
+      ~ site/1732  <http://purl.org/dc/terms/description>@fr
+          was: Ce bien regroupe vingt sites répartis entre mon…
+          now: Ce bien regroupe 12 sites répartis entre montag…
+      ~ site/1732  <http://purl.org/dc/terms/description>@zh
+          was: 该遗产由分布于山林、低地、河谷的20个遗产点组成，以安子山脉为核心，是13-14世纪陈朝的所…
+          now: 该遗产由分布于山林、低地、河谷的12个遗产点组成，以安子山脉为核心，是13-14世纪陈朝的所…
+      ~ site/1732  <http://purl.org/dc/terms/description>@ru
+          was: Этот комплекс включает 20 объектов, расположенных в л…
+          now: Этот комплекс включает 12 объектов, расположенных в л…
+      ~ site/1732  <http://purl.org/dc/terms/description>@es
+          was: La zona abarca veinte sitios situados en mont…
+          now: La zona abarca 12 sitios situados en montañas…
+~ 1733  Minoan Palatial Centres
+      ~ site/1733  <http://purl.org/dc/terms/description>@fr
+          was: …isation minoenne, une importance société préhistorique de la…
+          now: …isation minoenne, une importante société préhistorique de la…
+~ 1735  Faya Palaeolandscape
+      - site/1735  <http://dbpedia.org/ontology/areaTotal>  "290850.0"^^<http://www.w3.org/2001/XMLSchema#decimal>
+      + site/1735  <http://dbpedia.org/ontology/areaTotal>  "290850000.0"^^<http://www.w3.org/2001/XMLSchema#decimal>
+~ 1736  Xixia Imperial Tombs
+      ~ site/1736  <http://purl.org/dc/terms/description>@fr
+          was: Située en pied de la partie méridiona…
+          now: Située au pied de la partie méridiona…
+~ 1739  Maratha Military Landscapes of India
+      - site/1739  <http://purl.org/dc/terms/title>  "Paisajes militares Maratha"@es
+      + site/1739  <http://purl.org/dc/terms/title>  "Paisajes militares Maratha de la India"@es
+~ 1743  Rock Paintings of Shulgan-Tash Cave
+      ~ site/1743  <http://purl.org/dc/terms/description>@fr
+          was: Situées sur les contreforts occident…
+          now: Située sur les contreforts occidenta…
+~ 1744  Prehistoric Sites of the Khorramabad Valley
+      - site/1744  <http://purl.org/dc/terms/title>  "Los sitios prehistóricos del valle de Khorramabad"@es
+      + site/1744  <http://purl.org/dc/terms/title>  "Sitios prehistóricos del valle de Khorramabad"@es
