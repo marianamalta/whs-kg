@@ -3,59 +3,88 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>UNESCO World Heritage Knowledge Graph</title>
+  <title>UNESCO World Heritage Knowledge Graph (WHS-KG)</title>
   <link rel="alternate" type="text/turtle" href="whs.ttl">
+  <link rel="alternate" type="application/trig" href="whs-all.trig">
   <style>
     body { max-width: 46rem; margin: 2rem auto; padding: 0 1rem;
            font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
            line-height: 1.5; color: #1a1a1a; }
     h1 { font-size: 1.5rem; margin-bottom: 0.2rem; }
+    h2 { font-size: 1.15rem; margin-top: 1.8rem; }
     .sub { color: #666; margin-top: 0; }
     code { background: #f2f2f2; padding: 0.1rem 0.3rem; border-radius: 3px; }
     a { color: #0b5cad; }
-    .files a { display: inline-block; margin-right: 1rem; }
+    table { border-collapse: collapse; width: 100%; font-size: 0.95rem; }
+    td, th { text-align: left; padding: 0.3rem 0.5rem; border-bottom: 1px solid #e5e5e5; vertical-align: top; }
     footer { margin-top: 2.5rem; font-size: 0.85rem; color: #666;
              border-top: 1px solid #e5e5e5; padding-top: 1rem; }
   </style>
 </head>
 <body>
-  <h1>UNESCO World Heritage Knowledge Graph</h1>
-  <p class="sub">A five-star, FAIR-oriented RDF knowledge graph of the UNESCO
-     World Heritage sites, derived from the official World Heritage Centre
-     syndication export.</p>
+  <h1>UNESCO World Heritage Knowledge Graph (WHS-KG)</h1>
+  <p class="sub">A five-star, FAIR-oriented RDF knowledge graph of the
+     UNESCO World Heritage List, derived from the official World Heritage
+     Centre syndication export and validated against a Metadata Application
+     Profile (MAP 2.0).</p>
 
-  <p>Persistent namespace: <code>https://w3id.org/whs/</code>. Each site is
-     identified as <code>https://w3id.org/whs/site/{id_no}</code> (e.g.,
-     <code>site/755</code>) and each danger-listing event as
-     <code>https://w3id.org/whs/danger/{id_no}-{n}</code>. States and regions
-     are referenced by their Getty TGN and UNESCO Thesaurus URIs.</p>
+  <h2>Query</h2>
+  <p>SPARQL endpoint: <a href="https://w3id.org/whs/sparql">https://w3id.org/whs/sparql</a>
+     (read-only). The default graph is the union of the named graphs: the core
+     graph, the pre-computed RDFS entailments (DCMI, CIDOC CRM and schema.org
+     views of the local terms), a CIDOC CRM-conformant view, and the schema
+     (element set, region scheme, alignment axioms, shapes).</p>
 
-  <h2>Download the graph</h2>
-  <p class="files">
-    <a href="whs.ttl" type="text/turtle">whs.ttl</a> (Turtle)
-    <a href="whs.nt" type="application/n-triples">whs.nt</a> (N-Triples)
-  </p>
+  <h2>Identifiers</h2>
+  <table>
+    <tr><th>Resource</th><th>URI pattern</th></tr>
+    <tr><td>World Heritage property</td><td><code>https://w3id.org/whs/site/{id_no}</code>, e.g. <code>site/755</code></td></tr>
+    <tr><td>Danger-listing event</td><td><code>https://w3id.org/whs/danger/{id_no}-{n}</code></td></tr>
+    <tr><td>Criterion justification</td><td><code>https://w3id.org/whs/justification/{id_no}-{criterion}</code></td></tr>
+    <tr><td>World Heritage region</td><td><code>https://w3id.org/whs/region/{name}</code>, e.g. <code>region/africa</code></td></tr>
+    <tr><td>Element set (local terms)</td><td><code>https://w3id.org/whs/terms/</code></td></tr>
+  </table>
+  <p>States Parties are referenced by Getty TGN URIs, inscription criteria by
+     Wikidata items, and each property links to its Wikidata item and to its
+     official page on the World Heritage Centre website.</p>
 
-  <h2>Source, pipeline, and licence</h2>
+  <h2>Download</h2>
+  <table>
+    <tr><td><a href="whs.ttl">whs.ttl</a> / <a href="whs.nt">whs.nt</a></td><td>Core graph (Turtle / N-Triples)</td></tr>
+    <tr><td><a href="whs-all.trig">whs-all.trig</a></td><td>All named graphs, as loaded in the endpoint (TriG)</td></tr>
+    <tr><td><a href="whs-shapes.ttl">whs-shapes.ttl</a></td><td>SHACL shapes of the profile</td></tr>
+    <tr><td><a href="vocab/whs-terms.ttl">vocab/whs-terms.ttl</a></td><td>WHS element set (refinements of DCMI Terms)</td></tr>
+    <tr><td><a href="vocab/whs-regions.ttl">vocab/whs-regions.ttl</a></td><td>World Heritage region scheme (SKOS), mapped to the UNESCO Thesaurus</td></tr>
+    <tr><td><a href="void.ttl">void.ttl</a></td><td>Dataset description (VoID / DCAT)</td></tr>
+    <tr><td><a href="https://github.com/marianamalta/whs-kg/blob/main/docs/PROFILE.md">PROFILE.md</a></td><td>Profile documentation</td></tr>
+  </table>
+
+  <h2>Source, pipeline, and licences</h2>
   <ul>
     <li>Repository and reproducible pipeline:
-        <a href="https://github.com/marianamalta/whs-kg">github.com/marianamalta/whs-kg</a></li>
-    <li>Data licence: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>;
-        code licence: MIT.</li>
+        <a href="https://github.com/marianamalta/whs-kg">github.com/marianamalta/whs-kg</a>.
+        Each release is archived in Zenodo with a version DOI.</li>
+    <li>Data: licence pending. Authorization to republish the derived data
+        under an open licence has been requested from the UNESCO World Heritage
+        Centre (see <a href="https://github.com/marianamalta/whs-kg/blob/main/pipeline/DATA_LICENSE.md">DATA_LICENSE.md</a>).
+        Copyright &copy; 1992&ndash;2026 UNESCO/World Heritage Centre. All rights reserved.</li>
+    <li>Element set, region scheme, alignment layer, and documentation:
+        <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.
+        Code and shapes: MIT.</li>
     <li>Authoritative source:
-        <a href="https://whc.unesco.org/en/syndication">UNESCO World Heritage Centre syndication</a>
-        (this is an independent derivative, not endorsed by UNESCO).</li>
+        <a href="https://whc.unesco.org/en/list/">UNESCO World Heritage List</a>
+        (<a href="https://whc.unesco.org/en/syndication">syndication export</a>).
+        This is an independent derivative, not endorsed by UNESCO.</li>
   </ul>
 
   <h2>How to cite</h2>
   <p>Curado Malta, Santos, and Pl&aacute;cido (2026),
-     <em>Building an Interoperable Knowledge Graph of the UNESCO World Heritage
-     Sites</em>. See the repository's <code>CITATION.cff</code>.</p>
+     <em>WHS-KG: A FAIR Linked Data Resource for the UNESCO World Heritage List, Built with a Data-Driven Metadata Application Profile</em>.
+     See the repository's <code>CITATION.cff</code>.</p>
 
   <footer>
-    A hosted public SPARQL endpoint is planned; meanwhile, load the dumps above
-    into any SPARQL engine to run federated queries. Maintained by
-    Mariana Curado Malta.
+    Maintained by Mariana Curado Malta (INESC TEC). Issues and corrections:
+    <a href="https://github.com/marianamalta/whs-kg/issues">issue tracker</a>.
   </footer>
 </body>
 </html>
