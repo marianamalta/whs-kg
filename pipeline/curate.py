@@ -43,8 +43,14 @@ def main() -> None:
 
     # ---- 1) danger types --------------------------------------------------
     dangerous = [s for s in sites if s.get("danger")]
-    missing_dt = [s for s in dangerous
-                  if not danger_types.get(str(s["id_no"]), {}).get("label")]
+    def dt_label(sid: str) -> str:
+        """Label of a site, or of its per-listing rows ("25-1", "25-2")."""
+        if danger_types.get(sid, {}).get("label"):
+            return danger_types[sid]["label"]
+        return "; ".join(r["label"] for k, r in sorted(danger_types.items())
+                         if k.startswith(sid + "-") and r.get("label"))
+
+    missing_dt = [s for s in dangerous if not dt_label(str(s["id_no"]))]
     lines.append(f"== 1) DANGER TYPES: {len(missing_dt)} of {len(dangerous)} "
                  "danger-listed sites lack a type ==")
     lines.append(f"   fill the label column in danger_types_todo.csv, "
@@ -52,7 +58,7 @@ def main() -> None:
     rows = []
     for s in sorted(dangerous, key=lambda x: x["id_no"]):
         sid = str(s["id_no"])
-        label = danger_types.get(sid, {}).get("label", "")
+        label = dt_label(sid)
         intervals = "; ".join(iv for l in s["danger"] for iv in l["intervals"])
         url = f"https://whc.unesco.org/en/list/{sid}"
         rows.append({"id_no": sid, "label": label, "name_en": site_name(s),

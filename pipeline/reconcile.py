@@ -118,7 +118,10 @@ def seed_danger_types(sites: list[dict]) -> None:
     known = {}
     if out.exists():
         with out.open(encoding="utf-8") as fh:
-            known = {int(r["id_no"]): r for r in csv.DictReader(fh)}
+            # keys are a site id ("338") or a site id and a listing number
+            # ("25-1", one row per danger listing); index both by site id
+            known = {int(r["id_no"].split("-")[0]): r
+                     for r in csv.DictReader(fh)}
     else:
         with out.open("w", newline="", encoding="utf-8") as fh:
             w = csv.writer(fh)
