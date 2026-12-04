@@ -12,7 +12,7 @@ graph [`pipeline/whs-shapes.ttl`](../pipeline/whs-shapes.ttl).
 | Element set | `https://w3id.org/whs/terms/` ([`vocab/whs-terms.ttl`](../vocab/whs-terms.ttl)) |
 | Shapes | `https://w3id.org/whs/shapes/` ([`pipeline/whs-shapes.ttl`](../pipeline/whs-shapes.ttl)) |
 | Alignment | [`alignment/`](../alignment/) — RDFS/OWL axioms, SSSOM mapping set, CIDOC CRM view |
-| Licence | CC BY 4.0 (documentation, element set, data); MIT (code, shapes) |
+| Licence | Data: pending authorisation from the UNESCO World Heritage Centre (see [`DATA_LICENSE.md`](../pipeline/DATA_LICENSE.md)). Documentation, element set, region scheme, alignment: CC BY 4.0. Code and shapes: MIT. |
 
 ## 1. Functional requirements
 
@@ -22,8 +22,8 @@ retrieve its names, descriptions and justification in the official languages;
 (iii) know when it was inscribed, under which criteria, where it is, and in
 which State(s) Party and region; (iv) know when, and for which type of danger,
 it was on the List of World Heritage in Danger; and (v) link it to Wikidata,
-Getty TGN and the UNESCO Thesaurus. Use cases and competency questions: see
-the paper (Section 3) and [`queries/`](../queries/).
+Getty TGN and the UNESCO Thesaurus. Competency questions derived from these
+requirements, with ready-made SPARQL queries, are in [`queries/`](../queries/).
 
 ## 2. Vocabulary strategy
 
@@ -126,7 +126,7 @@ Danger-type VES (excerpt of the UNESCO Thesaurus):
 
 * **Query the endpoint** (default graph = union of all graphs) with the
   prefixes in [`queries/`](../queries/). Ready-made queries for the competency
-  questions of the paper: `cq01`–`cq11`.
+  questions: `cq01`–`cq13`.
 * **If you only know DCMI Terms**: query `dcterms:spatial`,
   `dcterms:description` — the entailed graph exposes the `whs:` refinements
   under their DCMI super-properties (`queries/cq12`).

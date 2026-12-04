@@ -54,12 +54,12 @@
 </tr>
 <tr class="odd">
 <td>Licence</td>
-<td>CC BY 4.0 (documentation, element set, data); MIT (code, shapes)</td>
+<td>Data: pending authorisation from the UNESCO World Heritage Centre (see <a href="https://github.com/marianamalta/whs-kg/blob/main/pipeline/DATA_LICENSE.md"><code>DATA_LICENSE.md</code></a>). Documentation, element set, region scheme, alignment: CC BY 4.0. Code and shapes: MIT.</td>
 </tr>
 </tbody>
 </table>
 <h2 id="1-functional-requirements">1. Functional requirements</h2>
-<p>The profile must let a consumer (i) identify every property on the World Heritage List by a persistent URI traceable to the official record; (ii) retrieve its names, descriptions and justification in the official languages; (iii) know when it was inscribed, under which criteria, where it is, and in which State(s) Party and region; (iv) know when, and for which type of danger, it was on the List of World Heritage in Danger; and (v) link it to Wikidata, Getty TGN and the UNESCO Thesaurus. Use cases and competency questions: see the paper (Section 3) and <a href="https://github.com/marianamalta/whs-kg/tree/main/queries"><code>queries/</code></a>.</p>
+<p>The profile must let a consumer (i) identify every property on the World Heritage List by a persistent URI traceable to the official record; (ii) retrieve its names, descriptions and justification in the official languages; (iii) know when it was inscribed, under which criteria, where it is, and in which State(s) Party and region; (iv) know when, and for which type of danger, it was on the List of World Heritage in Danger; and (v) link it to Wikidata, Getty TGN and the UNESCO Thesaurus. Competency questions derived from these requirements, with ready-made SPARQL queries, are in <a href="https://github.com/marianamalta/whs-kg/tree/main/queries"><code>queries/</code></a>.</p>
 <h2 id="2-vocabulary-strategy">2. Vocabulary strategy</h2>
 <ul>
 <li><strong>Primary target vocabulary: DCMI Metadata Terms.</strong> Every attribute that a DCMI term can carry uses that term.</li>
@@ -328,7 +328,7 @@
 </table>
 <h2 id="5-using-the-profile">5. Using the profile</h2>
 <ul>
-<li><strong>Query the endpoint</strong> (default graph = union of all graphs) with the prefixes in <a href="https://github.com/marianamalta/whs-kg/tree/main/queries"><code>queries/</code></a>. Ready-made queries for the competency questions of the paper: <code>cq01</code>–<code>cq11</code>.</li>
+<li><strong>Query the endpoint</strong> (default graph = union of all graphs) with the prefixes in <a href="https://github.com/marianamalta/whs-kg/tree/main/queries"><code>queries/</code></a>. Ready-made queries for the competency questions: <code>cq01</code>–<code>cq13</code>.</li>
 <li><strong>If you only know DCMI Terms</strong>: query <code>dcterms:spatial</code>, <code>dcterms:description</code> — the entailed graph exposes the <code>whs:</code> refinements under their DCMI super-properties (<code>queries/cq12</code>).</li>
 <li><strong>If you only know CIDOC CRM</strong>: query graph <code>https://w3id.org/whs/graph/crm</code>, produced by <a href="https://github.com/marianamalta/whs-kg/blob/main/alignment/crm-view.rq"><code>alignment/crm-view.rq</code></a> (appellations, identifiers, E53 places with WKT, E54 dimensions, E52 time-spans; one sub-event per danger period; <code>queries/cq13</code>).</li>
 <li><strong>Validate your own data against the profile</strong>: <code>pyshacl -s pipeline/whs-shapes.ttl -e vocab/whs-terms.ttl your-data.ttl</code>.</li>
