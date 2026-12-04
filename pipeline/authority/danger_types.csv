@@ -47,6 +47,7 @@ id_no,label,confidence,rationale
 280,War,L,conflict-era poaching and pressures - verify
 287,War,M,"conflict in Libya, vandalism of the rock art"
 292,Urbanization,H,high-rise development facing the cathedral
+299,War,H,damage from bombardments in southern Lebanon; danger-listed 2026 (48 COM 7B.94)
 323,Natural hazards,H,1984 tornado damage to the earthen palaces
 338,War,H,already curated (Manas)
 355,Urbanization,H,illegally reopened Colono road
@@ -74,6 +75,7 @@ id_no,label,confidence,rationale
 854,Urbanization,M,commercial logging
 865,War,H,Russian invasion of Ukraine
 885,Urbanization,H,demolition and redevelopment of the medieval quarter
+940,Urbanization,L,"neglect, weak enforcement of protective controls, waterfront development; danger-listed 2026 - verify"
 958,Natural hazards,M,"2000 earthquake damage, plus development pressure"
 1022,Natural hazards,M,2010 fire destroyed the main tomb
 1033,Urbanization,H,high-rise projects in the historic centre
@@ -86,6 +88,7 @@ id_no,label,confidence,rationale
 1229,War,H,Syrian civil war
 1257,Urbanization,M,illegal rosewood logging and hunting
 1348,War,H,Syrian civil war
+1411,War,M,deterioration during the occupation of Crimea; danger-listed 2026
 1433,Materials,H,"roof decay (repaired, delisted 2019)"
 1492,Urbanization,M,separation barrier fragmenting the terraces
 1503,Natural hazards,M,mangrove overgrowth and siltation undermining ruins
@@ -95,3 +98,6 @@ id_no,label,confidence,rationale
 1702,Materials,M,alarming state of conservation - verify
 1703,War,H,Russian invasion of Ukraine
 1749,War,H,war in Gaza
+1808,War,L,"emergency inscription 2026, conflict region (insecurity, poaching) - verify"
+1809,War,H,"emergency inscription 2026, conflict region (48 COM 8B.3)"
+1810,War,H,"emergency inscription 2026, conflict in southern Lebanon (48 COM 8B.52)"
