@@ -47,11 +47,21 @@ def build_wikidata_sites(site_ids: set[int]) -> None:
             mapping[int(num)].append(qid)
 
     out = AUTH / "wikidata_sites.csv"
+    # choices made by hand among ambiguous candidates (status "ok" in the
+    # previous file) are kept as long as the chosen item is still a candidate
+    chosen = {}
+    if out.exists():
+        with out.open(encoding="utf-8") as fh:
+            chosen = {int(r["id_no"]): r["wikidata_qid"].strip()
+                      for r in csv.DictReader(fh)
+                      if r.get("status", "").strip() == "ok"}
     with out.open("w", newline="", encoding="utf-8") as fh:
         w = csv.writer(fh, lineterminator="\n")
         w.writerow(["id_no", "wikidata_qid", "status"])
         for id_no in sorted(site_ids):
             qids = sorted(set(mapping.get(id_no, [])))
+            if len(qids) > 1 and chosen.get(id_no) in qids:
+                qids = [chosen[id_no]]          # curated choice still valid
             if len(qids) == 1:
                 w.writerow([id_no, qids[0], "ok"])
             elif not qids:
