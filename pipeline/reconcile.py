@@ -4,7 +4,7 @@ Deterministic reconciliation via identifier crosswalks (no fuzzy matching):
 
   wikidata_sites.csv  id_no -> QID          via Wikidata P757 (WHS ID)
   states_tgn.csv      iso2  -> QID, TGN id  via Wikidata P297 -> P1667
-  regions.csv         hand-curated (created once with known rows, then yours)
+  regions.csv         hand-curated (created once with known rows, then authors)
   danger_types.csv    hand-curated seed; unmapped sites listed for review
 
 Everything that cannot be resolved deterministically is written to
