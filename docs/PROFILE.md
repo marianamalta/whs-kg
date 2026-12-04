@@ -33,7 +33,7 @@ the paper (Section 3) and [`queries/`](../queries/).
   meaning**, each declared `rdfs:subPropertyOf` a DCMI term. A DCMI-only
   consumer that applies RDFS entailment (or reads the pre-computed
   `graph/entailed`) sees a plain DCMI description.
-* **Secondary vocabularies only where DCMI has no term at all:** W3C Basic Geo
+* **Secondary RDF vocabularies only where DCMI has no term at all:** W3C Basic Geo
   (coordinates), DBpedia ontology (area), schema.org (version, `sameAs`),
   Wikidata (criteria), CIDOC CRM (the two entity classes and the link to danger
   events).
