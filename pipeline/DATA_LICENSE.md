@@ -12,7 +12,9 @@ The records are derived from the UNESCO World Heritage Centre syndication export
 (https://whc.unesco.org/en/syndication). The Centre's Terms and Conditions of
 Use for syndicated content require prior written authorization for any
 republication. Authorization to republish the derived data under an open
-licence was requested from the World Heritage Centre on DATE-TO-FILL;
+licence was requested from the World Heritage Centre by registered letter
+with acknowledgement of receipt, sent on 9 November 2026 and delivered on
+17 November 2026;
 this section will state the licence once the Centre has answered.
 
 Copyright © 1992 - 2026 UNESCO/World Heritage Centre. All rights reserved.

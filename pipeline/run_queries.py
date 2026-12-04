@@ -158,9 +158,49 @@ def main() -> None:
     (OUT / "cq11-criteria-differences.csv").write_text(detail.getvalue(),
                                                        encoding="utf-8")
 
+    # CQ11, inscription year: official dcterms:dateAccepted vs the start time
+    # (P580) of the Wikidata heritage designation (P1435) World Heritage Site (Q9259)
+    off_year = {str(s): str(y) for s, y in ds.query(
+        "SELECT ?s ?y WHERE { ?s <http://purl.org/dc/terms/dateAccepted> ?y }")}
+    wd_years, wd_desig = {}, set()
+    for i in range(0, len(qids), 150):
+        values = " ".join(f"wd:{q}" for q in qids[i:i + 150])
+        for b in wikidata(f"""SELECT ?item ?start WHERE {{
+              VALUES ?item {{ {values} }}
+              ?item p:P1435 ?st . ?st ps:P1435 wd:Q9259 .
+              OPTIONAL {{ ?st pq:P580 ?start }} }}"""):
+            q = b["item"]["value"].rsplit("/", 1)[-1]
+            wd_desig.add(q)
+            if "start" in b:
+                wd_years.setdefault(q, set()).add(b["start"]["value"][:4])
+        time.sleep(1)
+    y_diff, y_nodate, y_nodesig = 0, 0, 0
+    ydetail = io.StringIO()
+    yw = csv.writer(ydetail)
+    yw.writerow(["site", "wikidata", "official_year", "wikidata_years"])
+    for s, q in site_wd.items():
+        if q not in wd_desig:
+            y_nodesig += 1
+            yw.writerow([s, q, off_year.get(s, ""), "no designation"])
+            continue
+        ys = wd_years.get(q)
+        if not ys:
+            y_nodate += 1
+            yw.writerow([s, q, off_year.get(s, ""), "no start date"])
+            continue
+        if off_year.get(s) not in ys:
+            y_diff += 1
+            yw.writerow([s, q, off_year.get(s, ""), " ".join(sorted(ys))])
+    say(f"CQ11 inscription year differs: {y_diff}; designation without start "
+        f"date: {y_nodate}; no World Heritage designation (P1435 = Q9259): "
+        f"{y_nodesig}")
+    (OUT / "cq11-year-differences.csv").write_text(ydetail.getvalue(),
+                                                   encoding="utf-8")
+
     (OUT / "cq-results.txt").write_text("\n".join(lines), encoding="utf-8")
-    print(f"\nwritten: {OUT / 'cq-results.txt'} and "
-          f"{OUT / 'cq11-criteria-differences.csv'}")
+    print(f"\nwritten: {OUT / 'cq-results.txt'}, "
+          f"{OUT / 'cq11-criteria-differences.csv'} and "
+          f"{OUT / 'cq11-year-differences.csv'}")
 
 
 if __name__ == "__main__":

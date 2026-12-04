@@ -50,7 +50,7 @@
     void:feature  <http://www.w3.org/ns/formats/Turtle> ,
                   <http://www.w3.org/ns/formats/N-Triples> ,
                   <http://www.w3.org/ns/formats/TriG> ;
-    # void:sparqlEndpoint <ENDPOINT-URL-TO-FILL> ;
+    void:sparqlEndpoint <https://w3id.org/whs/sparql> ;
     void:dataDump <https://marianamalta.github.io/whs-kg/whs.ttl> ,
                   <https://marianamalta.github.io/whs-kg/whs.nt> ,
                   <https://marianamalta.github.io/whs-kg/whs-all.trig> ;

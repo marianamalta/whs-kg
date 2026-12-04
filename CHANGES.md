@@ -36,14 +36,19 @@ New resources:
 * `queries/` — SPARQL queries for the competency questions.
 * `endpoint/` — Fuseki deployment and proposed w3id rules for per-entity dereferencing.
 * `docs/PROFILE.md` — user documentation of the profile.
+* `docs/whs-shapes.ttl`, `docs/vocab/` — copies of the shapes and vocabulary in the
+  folder served by GitHub Pages, so that `https://w3id.org/whs/shapes`, `/terms/` and
+  `/region/` resolve; `build_views.py` refreshes them on every build.
 
 Maintenance:
 
 * `pipeline/check_update.py` + `.github/workflows/check-unesco-update.yml`:
-  weekly content-based check of the UNESCO export; on change, full rebuild and
-  a pull request for review.
+  weekly content-based check of the UNESCO export (only a content hash is
+  stored in the repository); on change, full rebuild, a changelog and a SPARQL
+  Update delta computed from the published graph (`diff.py`, kept in `changes/`),
+  and a pull request for review.
 * `.github/workflows/release.yml`: a release (and Zenodo version DOI) when a
-  reviewed update is merged; `endpoint/vm-update.sh` reloads the endpoint.
+  reviewed update is merged; the maintainer reloads the endpoint (`endpoint/README.md`).
 * Properties removed from the List keep resolvable URIs (named graph
   `.../graph/removed`, `dcterms:valid` interval).
 * `pipeline/run_queries.py`: runs the competency questions of the paper.

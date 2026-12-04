@@ -1,7 +1,7 @@
 # When an updated graph reaches main (i.e. a reviewed update PR is merged),
 # publish a GitHub release with the dumps attached. The Zenodo-GitHub
-# integration archives each release with a new version DOI, and the endpoint
-# VM picks up the newest release (endpoint/vm-update.sh).
+# integration archives each release with a new version DOI, and the
+# maintainer reloads the endpoint from it (endpoint/README.md).
 name: Release data
 
 on:

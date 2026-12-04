@@ -106,7 +106,7 @@ Danger-type VES (excerpt of the UNESCO Thesaurus):
 | War | `unescot:concept8105` | Armed conflict, civil unrest |
 | Pollution | `unescot:concept6445` | |
 | Natural hazards | `unescot:concept4772` | |
-| Materials | `unescot:concept640` | Proxy: no Thesaurus concept for material deterioration |
+| Materials | `unescot:concept640` | Deterioration of the property's fabric. The Thesaurus has no concept for material deterioration; the closest concept, "Materials", is used as a proxy. |
 | Urbanization | `unescot:concept448` | Urbanization and development pressure |
 
 ### Criterion Justification — `whs:CriterionJustification`

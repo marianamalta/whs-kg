@@ -1,65 +1,70 @@
-# Deploying the public WHS SPARQL endpoint
+# Public SPARQL endpoint of the WHS knowledge graph
 
-This folder contains a minimal, reproducible deployment of a read-only public
-SPARQL endpoint for the WHS knowledge graph, based on **Apache Jena Fuseki**
-(Docker). Use it on an institutional server (e.g., a VM at INESC TEC or FEUP)
-or any host with Docker.
+The graph is served read-only by Apache Jena Fuseki on institutional
+infrastructure (INESC TEC):
 
-## 1. Build the data to load
+    https://w3id.org/whs/sparql      (persistent address; redirects to the server)
 
-From `pipeline/`:
+| File | Purpose |
+|---|---|
+| `config.ttl` | Configuration of the `whs` dataset (TDB2, read-only, union default graph) |
+| `w3id-htaccess.txt` | Redirection rules for https://github.com/perma-id/w3id.org/tree/master/whs |
 
-    python build_graph.py     # core graph  -> out/whs.ttl, validated with SHACL
-    python build_views.py     # entailed + CRM views -> out/whs-all.trig
+## Named graphs
 
-Copy `pipeline/out/whs-all.trig` into `endpoint/data/`.
-
-## 2. Start the endpoint
-
-> The paths to the TDB loader and the Fuseki server inside the container
-> (`load.sh`) depend on the Docker image; check them for the image/version you
-> pin in `docker-compose.yml` before the first start.
-
-    cd endpoint
-    docker compose up -d
-
-The dataset is loaded into a TDB2 store at start-up (see `load.sh`) and is
-served read-only at
-
-    http://<host>:3030/whs/sparql      (query)
-    http://<host>:3030/whs/            (Fuseki UI disabled for writes)
-
-Put it behind HTTPS with your web server (nginx/Apache) and expose it as, for
-example, `https://<institutional-host>/whs/sparql`.
-
-Named graphs (the default graph is the union of all of them):
+The default graph is the union of all named graphs.
 
 | Graph | Content |
 |---|---|
 | `https://w3id.org/whs/graph/core` | the knowledge graph as built by the MAP |
-| `https://w3id.org/whs/graph/entailed` | RDFS entailments (DCMI / CRM / schema.org views of the local terms) |
+| `https://w3id.org/whs/graph/entailed` | pre-computed RDFS entailments (DCMI / CRM / schema.org views of the local terms) |
 | `https://w3id.org/whs/graph/crm` | CIDOC CRM-conformant view |
-| `https://w3id.org/whs/graph/schema` | WHS element set, alignment axioms, SHACL shapes |
+| `https://w3id.org/whs/graph/schema` | element set, region scheme, alignment axioms, SHACL shapes |
+| `https://w3id.org/whs/graph/removed` | properties removed from the List (empty in the current release) |
 
 Because the entailments are pre-computed, no reasoner is needed at query time:
-a DCMI-only consumer simply queries `dcterms:spatial`, a CRM-only consumer
-queries the `crm` graph.
+a DCMI-only consumer queries `dcterms:spatial`, a CRM-only consumer queries the
+`crm` graph.
 
-## 3. Make the persistent URIs dereference per entity
+## Re-creating the endpoint on another Fuseki server
 
-Ask w3id.org to update the `whs/` rules (pull request to
-https://github.com/perma-id/w3id.org, folder `whs/`). See `w3id-htaccess.txt`:
-`text/turtle` / `application/rdf+xml` / `application/ld+json` requests for a
-site or danger URI are redirected to a SPARQL `DESCRIBE` on the endpoint;
-HTML requests go to the documentation page; `/whs/terms/` resolves to the
-element set; `/whs/profile` resolves to the profile documentation.
+1. Create the dataset from `config.ttl` (set `tdb2:location` first), either by
+   copying it to `<FUSEKI_BASE>/configuration/whs.ttl` and restarting Fuseki,
+   or through the admin API:
 
-## 4. Updating after a World Heritage Committee session
+       curl -u admin:PASSWORD -H 'Content-Type: text/turtle' \
+            --data-binary @config.ttl https://<host>/$/datasets
 
-    python extract.py && python clean.py && python reconcile.py
-    python build_graph.py && python build_views.py
-    python diff.py                          # changelog + SPARQL UPDATE delta
-    # copy out/whs-all.trig to endpoint/data and restart:
-    docker compose restart
+2. Load the release (the file `whs-all.trig` attached to each GitHub release,
+   or `docs/whs-all.trig`):
 
-Then create a new GitHub release (Zenodo mints a new version DOI).
+       curl -u admin:PASSWORD -X PUT -H 'Content-Type: application/trig' \
+            --data-binary @whs-all.trig https://<host>/whs/data
+
+   The Fuseki web UI ("add data") does the same.
+
+3. Make sure the write endpoint `/whs/data` requires authentication.
+
+4. Point the `sparql`, `graph/` and entity rules of `w3id-htaccess.txt` to the
+   new host (pull request to perma-id/w3id.org).
+
+## Checks
+
+    # all data, through the union default graph: 101,257 triples in release 2.0
+    curl -H 'Accept: application/sparql-results+json' \
+      --data-urlencode 'query=SELECT (COUNT(*) AS ?n) WHERE { ?s ?p ?o }' \
+      https://w3id.org/whs/sparql -L
+
+    # writes are refused without authentication (expect 401)
+    curl -i -X POST -H 'Content-Type: application/sparql-update' \
+      --data 'INSERT DATA {}' https://<host>/whs/update
+
+    # an entity as RDF (expect Turtle)
+    curl -L -H 'Accept: text/turtle' https://w3id.org/whs/site/755
+
+## Updating after a new release
+
+A new release is published when a reviewed update pull request is merged
+(see `pipeline/README.md`). The maintainer then reloads the dataset with
+step 2 above (`PUT` replaces the whole dataset), so the endpoint always holds
+exactly the latest release.

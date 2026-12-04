@@ -29,7 +29,7 @@ jobs:
 
       - run: pip install -r requirements.txt
 
-      - name: Download export and compare content with last snapshot
+      - name: Download export and compare its content hash with the stored one
         id: check
         run: python check_update.py
 
@@ -41,7 +41,8 @@ jobs:
           python curate.py || true     # list of editorial gaps (danger types ...)
           python build_graph.py        # writes the SHACL report; never fails the job
           python build_views.py
-          python diff.py || true       # changelog + delta vs previous snapshot
+          python diff.py               # changelog + delta: published docs/whs.ttl -> new out/whs.ttl
+          mkdir -p ../changes && cp out/changelog-*.txt ../changes/ && (cp out/delta-*.ru ../changes/ || true)
           cp out/whs.ttl out/whs.nt out/whs-all.trig ../docs/
 
       - name: Write pull-request body
@@ -68,9 +69,10 @@ jobs:
           body-path: pr-body.md
           commit-message: "Rebuild graph from new UNESCO export"
           add-paths: |
-            pipeline/data/raw
-            pipeline/data/clean
             pipeline/authority
+            changes
             docs/whs.ttl
             docs/whs.nt
             docs/whs-all.trig
+            docs/whs-shapes.ttl
+            docs/vocab

@@ -11,7 +11,7 @@ for what is editorial; the pipeline **flags gaps instead of guessing**.
 
 | Step | Script | Output |
 |------|--------|--------|
-| 0. Check (automatic, weekly) | `check_update.py` | new `data/raw/` snapshot only if the export's content changed |
+| 0. Check (automatic, weekly) | `check_update.py` | `authority/export-content.sha256` updated, and a new `data/raw/` snapshot kept, only if the export's content changed (`--init` stores the hash of the newest local snapshot) |
 | 1. Extract | `extract.py` | `data/raw/whc-sites-<date>.csv` (dated snapshot) |
 | 2. Clean (paper 4.1) | `clean.py` | `data/clean/sites.json` |
 | 3. Reconcile | `reconcile.py` | `authority/*.csv` + `authority/review_needed.txt` |
@@ -19,7 +19,7 @@ for what is editorial; the pipeline **flags gaps instead of guessing**.
 | 4. Build & validate | `build_graph.py` | `out/whs.ttl`, `out/whs.nt`, `out/stats.txt`, SHACL report |
 | 4 · incremental (optional) | `build_graph.py --incremental` | same outputs, but patches the existing graph — only added/changed sites are rebuilt |
 | 4b. Ablation (optional) | `ablate_cleaning.py` | prints SHACL violations with cleaning on vs. off (paper Table 6) |
-| 5. Diff (optional) | `diff.py` | `out/changelog-<date>.txt`, `out/delta-<date>.ru` (SPARQL UPDATE patch) |
+| 5. Diff | `diff.py` | `out/changelog-<date>.txt`, `out/delta-<date>.ru` (SPARQL UPDATE patch); run before copying the new dumps to `docs/` |
 | 7. Competency questions | `run_queries.py` | `out/cq-results.txt`, `out/cq11-criteria-differences.csv` |
 | 6. Views | `build_views.py` | `out/whs-entailed.nt` (RDFS entailments), `out/whs-crm.nt` (CIDOC CRM view), `out/whs-all.trig` (named graphs for the SPARQL endpoint) |
 
@@ -47,10 +47,13 @@ pipeline and opens a pull request (`unesco-update`) with the rebuilt dumps,
 the SHACL report, the changelog and the curation list. Review it, complete
 the curation if needed (e.g. `authority/danger_types.csv`), and merge:
 `.github/workflows/release.yml` then publishes a release (Zenodo archives it
-with a new version DOI) and the endpoint VM loads it (`endpoint/vm-update.sh`).
+with a new version DOI) and the maintainer reloads the endpoint from it (`endpoint/README.md`).
 
-The workflow needs `data/raw/`, `data/clean/` and `authority/` to be
-committed to the repository.
+The workflow does not need the UNESCO export in the repository (it is not
+published until UNESCO authorizes it, see `DATA_LICENSE.md`): the change check
+uses only the stored content hash (`authority/export-content.sha256`), and the
+changelog compares the published `docs/whs.ttl` with the new build. The
+changelog and the delta of each update are kept in `../changes/`.
 
 Properties that disappear from the export (removed from the List) are never
 deleted: `build_graph.py` keeps their last description in
@@ -93,12 +96,14 @@ removal year.
     python build_graph.py   # writes Turtle/N-Triples, validates, prints stats
     python build_graph.py --incremental  # patch existing out/whs.ttl instead of full rebuild
     python ablate_cleaning.py  # optional: SHACL violations, cleaning on vs. off (Table 6)
-    python diff.py          # optional: changelog + SPARQL UPDATE delta vs previous run
+    python diff.py          # changelog + SPARQL UPDATE delta: ../docs/whs.ttl -> out/whs.ttl
     python build_views.py   # entailed + CIDOC CRM views, TriG for the endpoint
 
-`diff.py` compares the two most recent cleaned snapshots. For each site it
-reports whether it was **added** (`+`, a new site), **removed** (`-`), or
-**changed** (`~`), listing each changed field with its old and new value. The
+`diff.py` compares the published graph (`../docs/whs.ttl`) with the new build
+(`out/whs.ttl`), so run it before copying the new dumps to `docs/`. For each
+property it reports whether it was **added** (`+`), **removed** (`-`), or
+**changed** (`~`), listing the removed and added triples of the property, its
+danger events and its criterion justifications. The
 full rebuild remains the canonical dump; the delta file lets a triple store
 hosting the graph be updated in place, and the changelog documents exactly what
 each World Heritage Committee session changed.

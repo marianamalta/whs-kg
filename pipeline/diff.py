@@ -1,78 +1,102 @@
-"""Step 5 (optional) - Detect changes between the two most recent runs.
+"""Step 5 - What changed between the published graph and the new build?
 
-Compares the two latest cleaned snapshots (data/clean/sites-*.json) and
-produces:
+Compares the previously published core graph (../docs/whs.ttl, which is in the
+repository) with the graph just built (out/whs.ttl). Working on the graphs
+rather than on the cleaned UNESCO snapshots means the step also runs where the
+snapshots are not available (e.g., in GitHub Actions; see DATA_LICENSE.md).
 
-  out/changelog-<date>.txt   human-readable: sites added / removed / changed,
-                             with the fields that changed (per Committee
-                             session provenance)
-  out/delta-<date>.ru        SPARQL UPDATE patch: DELETE the subtrees of
-                             removed/changed sites, INSERT the regenerated
-                             triples of added/changed sites. Apply it to a
-                             triple store hosting the graph instead of
-                             reloading the full dump.
+Writes:
 
-The canonical published dump is still the full rebuild (build_graph.py);
-this step adds provenance and cheap endpoint updates.
+  out/changelog-<date>.txt   human-readable: properties added / removed /
+                             changed, with the properties (predicates) that
+                             changed, including their danger events and
+                             criterion justifications
+  out/delta-<date>.ru        SPARQL UPDATE patch for the core named graph:
+                             DELETE DATA the old triples of removed/changed
+                             properties, INSERT DATA the new ones. Kept as
+                             provenance of what each update changed; the
+                             endpoint itself is reloaded from the full dump.
+
+    python diff.py                     # ../docs/whs.ttl -> out/whs.ttl
+    python diff.py OLD.ttl NEW.ttl     # any two builds
 """
-import json
+import re
 import sys
+from collections import defaultdict
+from datetime import date
 from pathlib import Path
 
-from build_graph import (WHS_SITE, WHS_DANGER, add_site, load_authorities,
-                         new_graph)
+from rdflib import Graph, Literal, URIRef
 
-CLEAN = Path("data/clean")
+OLD = Path("..") / "docs" / "whs.ttl"
+NEW = Path("out") / "whs.ttl"
 OUT = Path("out")
+CORE = "https://w3id.org/whs/graph/core"
+TITLE = URIRef("http://purl.org/dc/terms/title")
+# site/755, danger/755-1, justification/755-4  ->  755
+OWNER = re.compile(r"^https://w3id\.org/whs/(?:site/(\d+)$|(?:danger|justification)/(\d+)-)")
 
 
-def changed_fields(a: dict, b: dict) -> list[str]:
-    return [k for k in sorted(set(a) | set(b)) if a.get(k) != b.get(k)]
+def by_property(g: Graph) -> dict[str, set[tuple]]:
+    """Group every triple under the World Heritage property it describes."""
+    groups: dict[str, set[tuple]] = defaultdict(set)
+    for s, p, o in g:
+        m = OWNER.match(str(s))
+        if m:
+            groups[m.group(1) or m.group(2)].add((s, p, o))
+    return groups
 
 
-def fmt(v, maxlen: int = 80) -> str:
-    """Compact one-line rendering of a field value for the changelog."""
-    s = json.dumps(v, ensure_ascii=False) if isinstance(v, (dict, list)) else str(v)
-    s = " ".join(s.split())
-    return s if len(s) <= maxlen else s[:maxlen - 1] + "…"
+def name(triples: set[tuple], id_no: str) -> str:
+    for s, p, o in triples:
+        if (p == TITLE and str(s).endswith(f"/site/{id_no}")
+                and isinstance(o, Literal) and o.language == "en"):
+            return str(o)
+    return "?"
 
 
-def delete_block(id_no: int) -> str:
-    """SPARQL UPDATE deleting everything about a site and its danger events."""
-    site = f"<{WHS_SITE}{id_no}>"
-    return (f"DELETE WHERE {{ {site} ?p ?o . }} ;\n"
-            f"DELETE WHERE {{ ?ev ?p ?o .\n"
-            f"  FILTER STRSTARTS(STR(?ev), \"{WHS_DANGER}{id_no}-\") }} ;\n")
+def short(term) -> str:
+    t = term.n3()
+    return t if len(t) <= 70 else t[:69] + "…"
+
+
+def describe_change(old: set[tuple], new: set[tuple]) -> list[str]:
+    lines = []
+    for label, sign, triples in (("removed", "-", old - new), ("added", "+", new - old)):
+        for s, p, o in sorted(triples, key=lambda t: (str(t[0]), str(t[1]))):
+            subj = str(s).rsplit("/whs/", 1)[-1]
+            lines.append(f"      {sign} {subj}  {short(p)}  {short(o)}")
+    return lines
+
+
+def nt(triples: set[tuple]) -> str:
+    return "\n".join(f"    {s.n3()} {p.n3()} {o.n3()} ." for s, p, o in sorted(triples))
 
 
 def main() -> None:
-    snaps = sorted(CLEAN.glob("sites-*.json"))
-    if len(snaps) < 2:
-        sys.exit("Need at least two cleaned snapshots to diff "
-                 f"(found {len(snaps)} in {CLEAN}).")
-    old_path, new_path = snaps[-2], snaps[-1]
-    stamp = new_path.stem.replace("sites-", "")
-    old = {s["id_no"]: s for s in json.loads(old_path.read_text("utf-8"))}
-    new = {s["id_no"]: s for s in json.loads(new_path.read_text("utf-8"))}
+    old_path, new_path = (Path(a) for a in sys.argv[1:3]) if len(sys.argv) > 2 else (OLD, NEW)
+    for p in (old_path, new_path):
+        if not p.exists():
+            sys.exit(f"Missing {p}: build the graph first (build_graph.py).")
+    old = by_property(Graph().parse(old_path))
+    new = by_property(Graph().parse(new_path))
 
-    added = sorted(set(new) - set(old))
-    removed = sorted(set(old) - set(new))
-    changed = {i: changed_fields(old[i], new[i])
-               for i in sorted(set(old) & set(new))
-               if old[i] != new[i]}
+    added = sorted(set(new) - set(old), key=int)
+    removed = sorted(set(old) - set(new), key=int)
+    changed = [i for i in sorted(set(old) & set(new), key=int) if old[i] != new[i]]
 
+    stamp = date.today().isoformat()
     OUT.mkdir(exist_ok=True)
-    lines = [f"diff {old_path.name} -> {new_path.name}",
+    lines = [f"diff {old_path} -> {new_path} ({stamp})",
              f"added:   {len(added)}", f"removed: {len(removed)}",
              f"changed: {len(changed)}", ""]
-    lines += [f"+ {i}  {new[i]['names'].get('en', '?')}" for i in added]
-    lines += [f"- {i}  {old[i]['names'].get('en', '?')}" for i in removed]
-    for i, fields in changed.items():
-        lines.append(f"~ {i}  {new[i]['names'].get('en', '?')}")
-        for k in fields:
-            lines.append(f"      {k}: {fmt(old[i].get(k))} -> {fmt(new[i].get(k))}")
+    lines += [f"+ {i}  {name(new[i], i)}" for i in added]
+    lines += [f"- {i}  {name(old[i], i)}" for i in removed]
+    for i in changed:
+        lines.append(f"~ {i}  {name(new[i], i)}")
+        lines += describe_change(old[i], new[i])
     log = OUT / f"changelog-{stamp}.txt"
-    log.write_text("\n".join(lines), encoding="utf-8")
+    log.write_text("\n".join(lines) + "\n", encoding="utf-8")
     print("\n".join(lines[:5]))
     print(f"-> {log}")
 
@@ -80,21 +104,17 @@ def main() -> None:
         print("No changes - no delta written.")
         return
 
-    # SPARQL UPDATE patch
-    auth = load_authorities()
-    parts = ["# WHS KG delta " + stamp,
-             "# apply with: update endpoint or `sparql --update`", ""]
-    for i in removed + list(changed):
-        parts.append(delete_block(i))
-    g = new_graph()
-    for i in added + list(changed):
-        add_site(g, new[i], auth)
-    if len(g):
-        nt = g.serialize(format="nt")
-        parts.append("INSERT DATA {\n" + nt + "} ;\n")
+    parts = [f"# WHS-KG delta {stamp}: {old_path} -> {new_path}",
+             "# SPARQL 1.1 Update for the core named graph.", ""]
+    dels = set().union(*(old[i] for i in removed + changed)) if (removed or changed) else set()
+    ins = set().union(*(new[i] for i in added + changed)) if (added or changed) else set()
+    if dels:
+        parts.append(f"DELETE DATA {{ GRAPH <{CORE}> {{\n{nt(dels)}\n}} }} ;\n")
+    if ins:
+        parts.append(f"INSERT DATA {{ GRAPH <{CORE}> {{\n{nt(ins)}\n}} }}\n")
     delta = OUT / f"delta-{stamp}.ru"
     delta.write_text("\n".join(parts), encoding="utf-8")
-    print(f"-> {delta}  (apply to a triple store to update in place)")
+    print(f"-> {delta}")
 
 
 if __name__ == "__main__":

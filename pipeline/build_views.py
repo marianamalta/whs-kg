@@ -19,8 +19,13 @@ Reads out/whs.ttl (the core graph produced by build_graph.py) and writes:
                          <https://w3id.org/whs/graph/schema>
                        (element set, region scheme, alignment, shapes)
 
+It also copies the shapes and the vocabulary files into ../docs/, so that
+GitHub Pages serves them at the targets of the w3id rules
+(https://w3id.org/whs/shapes, /terms/, /region/).
+
 Only rdflib is needed (no OWL reasoner): the closure is computed directly.
 """
+import shutil
 from pathlib import Path
 
 from rdflib import Dataset, Graph, RDF, RDFS, URIRef
@@ -70,6 +75,15 @@ def entail(core: Graph, schema: Graph) -> Graph:
     return inf
 
 
+def publish_schema_files() -> None:
+    """Copy shapes and vocabulary into docs/, the folder GitHub Pages serves."""
+    docs = ROOT / "docs"
+    (docs / "vocab").mkdir(parents=True, exist_ok=True)
+    shutil.copyfile("whs-shapes.ttl", docs / "whs-shapes.ttl")
+    for name in ("whs-terms.ttl", "whs-regions.ttl"):
+        shutil.copyfile(ROOT / "vocab" / name, docs / "vocab" / name)
+
+
 def main() -> None:
     core = Graph().parse(OUT / "whs.ttl", format="turtle")
     removed = Graph()
@@ -96,6 +110,9 @@ def main() -> None:
     print(f"entailed: {len(entailed):,} triples")
     print(f"crm view: {len(crm):,} triples")
     print(f"written:  {OUT / 'whs-all.trig'}")
+
+    publish_schema_files()
+    print("published: ../docs/whs-shapes.ttl, ../docs/vocab/")
 
 
 if __name__ == "__main__":

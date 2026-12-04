@@ -9,14 +9,14 @@ World Heritage List, Built with a Data-Driven Metadata Application Profile*.
 
 | Folder | Content |
 |---|---|
-| `docs/` | Data dumps (`whs.ttl`, `whs.nt`), VoID/DCAT description, landing page, **profile documentation [`docs/PROFILE.md`](docs/PROFILE.md)** |
+| `docs/` | Data dumps (`whs.ttl`, `whs.nt`), VoID/DCAT description, landing page, copies of the SHACL shapes (`docs/whs-shapes.ttl`) and vocabulary (`docs/vocab/`) served by GitHub Pages for the w3id URIs, **profile documentation [`docs/PROFILE.md`](docs/PROFILE.md)** |
 | `vocab/` | WHS element set `https://w3id.org/whs/terms/` (refinements of DCMI Terms) |
 | `pipeline/` | Reproducible pipeline and SHACL shapes (`whs-shapes.ttl`) |
 | `alignment/` | RDFS/OWL alignment axioms, SSSOM mapping set, CIDOC CRM view (`crm-view.rq`) |
 | `queries/` | SPARQL queries for the competency questions of the paper |
 | `endpoint/` | Deployment of the public SPARQL endpoint (Fuseki) and w3id rules |
 
-SPARQL endpoint: ENDPOINT-URL-TO-FILL
+SPARQL endpoint: <https://w3id.org/whs/sparql>
 
 See [`CHANGES.md`](CHANGES.md) for what changed from version 1.0.
 

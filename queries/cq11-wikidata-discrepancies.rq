@@ -7,18 +7,32 @@ PREFIX wd:      <http://www.wikidata.org/entity/>
 PREFIX geo:     <http://www.w3.org/2003/01/geo/wgs84_pos#>
 PREFIX rdfs:    <http://www.w3.org/2000/01/rdf-schema#>
 PREFIX skos:    <http://www.w3.org/2004/02/skos/core#>
+PREFIX p:       <http://www.wikidata.org/prop/>
+PREFIX ps:      <http://www.wikidata.org/prop/statement/>
+PREFIX pq:      <http://www.wikidata.org/prop/qualifier/>
 
-# CQ11 (UC4): Properties whose inscription criteria (P2614) in Wikidata differ
-# from the official record (federated query; run against the WHS endpoint).
-SELECT ?site ?wd ?criterion ?where WHERE {
+# CQ11 (UC4): Properties whose inscription year or inscription criteria (P2614)
+# in Wikidata differ from the official record (federated query; run against
+# the WHS endpoint). In Wikidata the inscription year is the start time (P580)
+# of the heritage designation (P1435) "World Heritage Site" (Q9259).
+SELECT ?site ?wd ?difference ?value WHERE {
   ?site schema:sameAs ?wd .
   {
-    ?site wdt:P2614 ?criterion .
-    FILTER NOT EXISTS { SERVICE <https://query.wikidata.org/sparql> { ?wd wdt:P2614 ?criterion } }
-    BIND ("official, missing in Wikidata" AS ?where)
+    ?site wdt:P2614 ?value .
+    FILTER NOT EXISTS { SERVICE <https://query.wikidata.org/sparql> { ?wd wdt:P2614 ?value } }
+    BIND ("criterion: official, missing in Wikidata" AS ?difference)
   } UNION {
-    SERVICE <https://query.wikidata.org/sparql> { ?wd wdt:P2614 ?criterion }
-    FILTER NOT EXISTS { ?site wdt:P2614 ?criterion }
-    BIND ("in Wikidata, not official" AS ?where)
+    SERVICE <https://query.wikidata.org/sparql> { ?wd wdt:P2614 ?value }
+    FILTER NOT EXISTS { ?site wdt:P2614 ?value }
+    BIND ("criterion: in Wikidata, not official" AS ?difference)
+  } UNION {
+    ?site dcterms:dateAccepted ?value .
+    FILTER NOT EXISTS {
+      SERVICE <https://query.wikidata.org/sparql> {
+        ?wd p:P1435 ?st . ?st ps:P1435 wd:Q9259 ; pq:P580 ?start .
+        FILTER (STR(YEAR(?start)) = STR(?value))
+      }
+    }
+    BIND ("inscription year: official year not in Wikidata" AS ?difference)
   }
 }
