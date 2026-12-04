@@ -68,7 +68,7 @@ def main() -> None:
 
     with (AUTH / "danger_types_todo.csv").open("w", encoding="utf-8",
                                                newline="") as fh:
-        w = csv.DictWriter(fh, fieldnames=["id_no", "label", "name_en",
+        w = csv.DictWriter(fh, lineterminator="\n", fieldnames=["id_no", "label", "name_en",
                                            "intervals", "whc_url"])
         w.writeheader()
         w.writerows(rows)
@@ -92,12 +92,14 @@ def main() -> None:
     lines.append("")
     unmatched: dict[str, int] = {}
     for s in sites:
-        reg = s.get("region_en", "")
-        if not regions.get(reg, {}).get("region_uri"):
-            unmatched[reg] = unmatched.get(reg, 0) + 1
+        # transboundary sites carry several comma-separated regions, which
+        # build_graph.py splits; check each part
+        for reg in [r.strip() for r in s.get("region_en", "").split(",")
+                    if r.strip()]:
+            if not regions.get(reg, {}).get("region_uri"):
+                unmatched[reg] = unmatched.get(reg, 0) + 1
     lines.append(f"== 3) REGION STRINGS NOT IN regions.csv: {len(unmatched)} ==")
-    lines.append("   add a row per string (transboundary double-regions may "
-                 "need their own row)")
+    lines.append("   add a row per region name to regions.csv")
     for reg, n in sorted(unmatched.items(), key=lambda kv: -kv[1]):
         lines.append(f"   {n:>4} site(s): {reg!r}")
 

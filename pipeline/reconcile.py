@@ -48,7 +48,7 @@ def build_wikidata_sites(site_ids: set[int]) -> None:
 
     out = AUTH / "wikidata_sites.csv"
     with out.open("w", newline="", encoding="utf-8") as fh:
-        w = csv.writer(fh)
+        w = csv.writer(fh, lineterminator="\n")
         w.writerow(["id_no", "wikidata_qid", "status"])
         for id_no in sorted(site_ids):
             qids = sorted(set(mapping.get(id_no, [])))
@@ -77,11 +77,18 @@ def build_states_tgn(iso_codes: set[str]) -> None:
         found[iso] = (b["item"]["value"].rsplit("/", 1)[-1],
                       b.get("tgn", {}).get("value", ""))
     out = AUTH / "states_tgn.csv"
+    # keep TGN ids curated by hand in the previous file when Wikidata has none
+    curated = {}
+    if out.exists():
+        with out.open(encoding="utf-8") as fh:
+            curated = {r["iso2"].strip(): (r.get("tgn_id") or "").strip()
+                       for r in csv.DictReader(fh)}
     with out.open("w", newline="", encoding="utf-8") as fh:
-        w = csv.writer(fh)
+        w = csv.writer(fh, lineterminator="\n")
         w.writerow(["iso2", "wikidata_qid", "tgn_id", "status"])
         for iso in sorted(iso_codes):
             qid, tgn = found.get(iso, ("", ""))
+            tgn = tgn.strip() or curated.get(iso, "")
             status = "ok" if tgn else "MISSING_TGN" if qid else "MISSING"
             if status != "ok":
                 REVIEW.append(f"states: {iso} -> qid={qid or '?'} "
@@ -106,7 +113,7 @@ def seed_regions() -> None:
         ["Latin America and the Caribbean", base + "latin-america-caribbean"],
     ]
     with out.open("w", newline="", encoding="utf-8") as fh:
-        w = csv.writer(fh)
+        w = csv.writer(fh, lineterminator="\n")
         w.writerow(["region_en", "region_uri"])
         w.writerows(rows)
     print(f"  {out}: seeded")
@@ -124,7 +131,7 @@ def seed_danger_types(sites: list[dict]) -> None:
                      for r in csv.DictReader(fh)}
     else:
         with out.open("w", newline="", encoding="utf-8") as fh:
-            w = csv.writer(fh)
+            w = csv.writer(fh, lineterminator="\n")
             w.writerow(["id_no", "label"])
             w.writerow([338, "War"])
         known = {338: {}}
