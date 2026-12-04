@@ -64,7 +64,7 @@
 <ul>
 <li><strong>Primary target vocabulary: DCMI Metadata Terms.</strong> Every attribute that a DCMI term can carry uses that term.</li>
 <li><strong>Local refinements (<code>whs:</code>) only where DCMI has no term with the needed meaning</strong>, each declared <code>rdfs:subPropertyOf</code> a DCMI term. A DCMI-only consumer that applies RDFS entailment (or reads the pre-computed <code>graph/entailed</code>) sees a plain DCMI description.</li>
-<li><strong>Secondary vocabularies only where DCMI has no term at all:</strong> W3C Basic Geo (coordinates), DBpedia ontology (area), schema.org (version, <code>sameAs</code>), Wikidata (criteria), CIDOC CRM (the two entity classes and the link to danger events).</li>
+<li><strong>Secondary RDF vocabularies only where DCMI has no term at all:</strong> W3C Basic Geo (coordinates), DBpedia ontology (area), schema.org (version, <code>sameAs</code>), Wikidata (criteria), CIDOC CRM (the two entity classes and the link to danger events).</li>
 <li><strong>Value vocabularies:</strong> Getty TGN (States Parties), WHS region scheme (SKOS, mapped to the UNESCO Thesaurus), UNESCO Thesaurus (danger types), Wikidata (the ten criteria). Syntax encoding schemes: ISO 639 language tags, EDTF (Library of Congress Extended Date/Time Format).</li>
 </ul>
 <h2 id="3-domain-model">3. Domain model</h2>
@@ -231,7 +231,11 @@
 </tr>
 </tbody>
 </table>
-<p>Not materialised (derivable, design principle P3): <strong>category</strong> (Cultural/Natural/Mixed, from the criteria — see <code>queries/cq06</code>) and <strong>transboundary</strong> (more than one <code>whs:stateParty</code> — see <code>queries/cq05</code>).</p>
+<p>Two fields of the UNESCO export are deliberately <strong>not stored</strong>, because they can always be computed from other properties and storing them could only introduce contradictions:</p>
+<ul>
+<li><strong>category</strong> (Cultural / Natural / Mixed): only criteria (i)–(vi) means Cultural, only (vii)–(x) means Natural, both means Mixed — see <a href="https://github.com/marianamalta/whs-kg/blob/main/queries/cq06-category-derived.rq"><code>queries/cq06</code></a>;</li>
+<li><strong>transboundary</strong>: the property has more than one <code>whs:stateParty</code> — see <a href="https://github.com/marianamalta/whs-kg/blob/main/queries/cq05-transboundary-by-state.rq"><code>queries/cq05</code></a>.</li>
+</ul>
 <h3 id="danger-listing--crme5_event">Danger Listing — <code>crm:E5_Event</code></h3>
 <table>
 <thead>

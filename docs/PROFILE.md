@@ -88,9 +88,15 @@ properties and `E27` is defined for areas shaped by human activity.
 | Same as | `schema:sameAs` | Wikidata IRI | 0–1 | Reconciled via P757. Not `owl:sameAs`, to avoid merging statements. |
 | Danger listing | `crm:P12i_was_present_at` | IRI → Danger Listing | 0–n | One per danger type. |
 
-Not materialised (derivable, design principle P3): **category**
-(Cultural/Natural/Mixed, from the criteria — see `queries/cq06`) and
-**transboundary** (more than one `whs:stateParty` — see `queries/cq05`).
+Two fields of the UNESCO export are deliberately **not stored**, because they
+can always be computed from other properties and storing them could only
+introduce contradictions:
+
+* **category** (Cultural / Natural / Mixed): only criteria (i)–(vi) means
+  Cultural, only (vii)–(x) means Natural, both means Mixed — see
+  [`queries/cq06`](../queries/cq06-category-derived.rq);
+* **transboundary**: the property has more than one `whs:stateParty` — see
+  [`queries/cq05`](../queries/cq05-transboundary-by-state.rq).
 
 ### Danger Listing — `crm:E5_Event`
 
