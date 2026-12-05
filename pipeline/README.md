@@ -46,8 +46,8 @@ Monday. If the content of the UNESCO export changed, it runs the whole
 pipeline and opens a pull request (`unesco-update`) with the rebuilt dumps,
 the SHACL report, the changelog and the curation list. Review it, complete
 the curation if needed (e.g. `authority/danger_types.csv`), and merge:
-`.github/workflows/release.yml` then publishes a release (Zenodo archives it
-with a new version DOI) and the maintainer reloads the endpoint from it (`endpoint/README.md`).
+`.github/workflows/release.yml` then publishes a release (Zenodo archiving, with a new version DOI per
+release, will resume once the data licence is settled) and the maintainer reloads the endpoint from it (`endpoint/README.md`).
 
 After a change to the pipeline or to the authority files (with no change in
 the export), run the workflow by hand with **Rebuild even if the UNESCO export
