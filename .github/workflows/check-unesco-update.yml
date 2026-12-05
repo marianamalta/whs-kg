@@ -70,7 +70,7 @@ jobs:
         uses: peter-evans/create-pull-request@v8
         with:
           branch: unesco-update
-          title: ${{ inputs.force && 'Rebuilt graph after a pipeline change' || 'UNESCO export changed: rebuilt graph for review' }}
+          title: "${{ inputs.force && 'Rebuilt graph after a pipeline change' || 'UNESCO export changed: rebuilt graph for review' }}"
           body-path: pr-body.md
           commit-message: "Rebuild graph from new UNESCO export"
           add-paths: |
