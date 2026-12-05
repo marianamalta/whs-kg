@@ -32,7 +32,7 @@
                         "linked open data" , "RDF" , "SHACL" , "FAIR" ;
 
     void:uriSpace       "https://w3id.org/whs/" ;
-    void:triples        33761 ;
+    void:triples        33763 ;
     void:entities       1858 ;
     void:distinctSubjects 1858 ;
     void:exampleResource <https://w3id.org/whs/site/755> ,
