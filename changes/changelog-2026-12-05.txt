@@ -1,0 +1,10 @@
+diff ../docs/whs.ttl -> out/whs.ttl (2026-12-05)
+added:   0
+removed: 0
+changed: 2
+cosmetic only (invisible characters or whitespace): 0
+
+~ 155  Mount Nimba Strict Nature Reserve
+      + site/155  <http://schema.org/version>  "2"^^<http://www.w3.org/2001/XMLSchema#integer>
+~ 205  Talamanca Range-La Amistad Reserves / La Amistad National Park
+      + site/205  <http://schema.org/version>  "2"^^<http://www.w3.org/2001/XMLSchema#integer>

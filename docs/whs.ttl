@@ -10889,6 +10889,7 @@ whs-site:155 a crm:E18_Physical_Thing ;
         "Природный резерват Маунт-Нимба"@ru,
         "宁巴山自然保护区"@zh ;
     schema1:sameAs wd:Q924276 ;
+    schema1:version 2 ;
     crm:P12i_was_present_at whs-danger:155-1 ;
     geo1:lat 7.60318 ;
     geo1:long -8.39097 ;
@@ -16327,6 +16328,7 @@ whs-site:205 a crm:E18_Physical_Thing ;
         "Резерваты Таламанка-Рейндж и Ла-Амистад"@ru,
         "塔拉曼卡仰芝－拉阿米斯泰德保护区"@zh ;
     schema1:sameAs wd:Q6106226 ;
+    schema1:version 2 ;
     geo1:lat 9.407083333 ;
     geo1:long -82.93880556 ;
     wdt:P2614 wd:Q23038981,
