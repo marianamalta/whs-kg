@@ -23,7 +23,7 @@
     dcterms:license     <https://creativecommons.org/licenses/by/4.0/> ;
     dcterms:source      <https://whc.unesco.org/en/syndication> ;
     dcterms:issued      "2026-07-15"^^xsd:date ;
-    dcterms:modified    "2026-11-06"^^xsd:date ;   # update on release
+    dcterms:modified    "2026-12-05"^^xsd:date ;   # update on release
     owl:versionInfo     "2.0.0" ;
     dcterms:conformsTo  <https://w3id.org/whs/profile> ;
     dcterms:identifier  <https://doi.org/10.5281/zenodo.21374111> ;
@@ -32,9 +32,9 @@
                         "linked open data" , "RDF" , "SHACL" , "FAIR" ;
 
     void:uriSpace       "https://w3id.org/whs/" ;
-    void:triples        33235 ;
-    void:entities       1827 ;
-    void:distinctSubjects 1827 ;
+    void:triples        33761 ;
+    void:entities       1858 ;
+    void:distinctSubjects 1858 ;
     void:exampleResource <https://w3id.org/whs/site/755> ,
                          <https://w3id.org/whs/site/338> ,
                          <https://w3id.org/whs/site/366> ;
@@ -55,8 +55,8 @@
                   <https://marianamalta.github.io/whs-kg/whs.nt> ,
                   <https://marianamalta.github.io/whs-kg/whs-all.trig> ;
 
-    void:classPartition [ void:class crm:E18_Physical_Thing ; void:entities 1248 ] ;
-    void:classPartition [ void:class crm:E5_Event          ; void:entities   94 ] ;
+    void:classPartition [ void:class crm:E18_Physical_Thing ; void:entities 1273 ] ;
+    void:classPartition [ void:class crm:E5_Event          ; void:entities  100 ] ;
     void:classPartition [ void:class whs:CriterionJustification ; void:entities 485 ] ;
 
     dcat:distribution <https://w3id.org/whs/distribution/turtle> ,
@@ -86,16 +86,16 @@
     void:subjectsTarget <https://w3id.org/whs/dataset> ;
     void:objectsTarget  <https://www.wikidata.org/> ;
     void:linkPredicate  schema:sameAs ;
-    void:triples 1146 .
+    void:triples 1177 .
 
 <https://w3id.org/whs/linkset/getty-tgn> a void:Linkset ;
     void:subjectsTarget <https://w3id.org/whs/dataset> ;
     void:objectsTarget  <http://vocab.getty.edu/tgn/> ;
     void:linkPredicate  whs:stateParty ;
-    void:triples 1353 .
+    void:triples 1378 .
 
 <https://w3id.org/whs/linkset/unesco-thesaurus> a void:Linkset ;
     void:subjectsTarget <https://w3id.org/whs/dataset> ;
     void:objectsTarget  <http://vocabularies.unesco.org/thesaurus> ;
     void:linkPredicate  <http://purl.org/dc/terms/subject> ;   # danger types
-    void:triples 94 .
+    void:triples 100 .

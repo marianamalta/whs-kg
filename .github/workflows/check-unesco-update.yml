@@ -6,7 +6,12 @@ name: Check UNESCO export
 on:
   schedule:
     - cron: "17 5 * * 1"      # Mondays 05:17 UTC
-  workflow_dispatch: {}       # "Run workflow" button in the Actions tab
+  workflow_dispatch:          # "Run workflow" button in the Actions tab
+    inputs:
+      force:
+        description: "Rebuild even if the UNESCO export has not changed (after a pipeline fix)"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -31,7 +36,7 @@ jobs:
 
       - name: Download export and compare its content hash with the stored one
         id: check
-        run: python check_update.py
+        run: python check_update.py ${{ inputs.force && '--force' || '' }}
 
       - name: Rebuild, validate, build views, changelog
         if: steps.check.outputs.changed == 'true'
@@ -49,7 +54,7 @@ jobs:
         if: steps.check.outputs.changed == 'true'
         run: |
           {
-            echo "Automatic update from the UNESCO World Heritage export."
+            echo "Automatic update from the UNESCO World Heritage export${{ inputs.force && ' (rebuild forced after a pipeline change)' || '' }}."
             echo
             echo "## Statistics"; echo '```'; cat out/stats.txt; echo '```'
             echo "## SHACL validation"; echo '```'; head -40 out/shacl-report.txt; echo '```'
@@ -65,7 +70,7 @@ jobs:
         uses: peter-evans/create-pull-request@v8
         with:
           branch: unesco-update
-          title: "UNESCO export changed: rebuilt graph for review"
+          title: ${{ inputs.force && 'Rebuilt graph after a pipeline change' || 'UNESCO export changed: rebuilt graph for review' }}
           body-path: pr-body.md
           commit-message: "Rebuild graph from new UNESCO export"
           add-paths: |

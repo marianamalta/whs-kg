@@ -11,7 +11,7 @@ for what is editorial; the pipeline **flags gaps instead of guessing**.
 
 | Step | Script | Output |
 |------|--------|--------|
-| 0. Check (automatic, weekly) | `check_update.py` | `authority/export-content.sha256` updated, and a new `data/raw/` snapshot kept, only if the export's content changed (`--init` stores the hash of the newest local snapshot) |
+| 0. Check (automatic, weekly) | `check_update.py` | `authority/export-content.sha256` updated, and a new `data/raw/` snapshot kept, only if the export's content changed (`--init` stores the hash of the newest local snapshot; `--force` rebuilds even if unchanged) |
 | 1. Extract | `extract.py` | `data/raw/whc-sites-<date>.csv` (dated snapshot) |
 | 2. Clean (paper 4.1) | `clean.py` | `data/clean/sites.json` |
 | 3. Reconcile | `reconcile.py` | `authority/*.csv` + `authority/review_needed.txt` |
@@ -48,6 +48,11 @@ the SHACL report, the changelog and the curation list. Review it, complete
 the curation if needed (e.g. `authority/danger_types.csv`), and merge:
 `.github/workflows/release.yml` then publishes a release (Zenodo archives it
 with a new version DOI) and the maintainer reloads the endpoint from it (`endpoint/README.md`).
+
+After a change to the pipeline or to the authority files (with no change in
+the export), run the workflow by hand with **Rebuild even if the UNESCO export
+has not changed** ticked (`check_update.py --force`): it rebuilds the graph
+from the current export and opens the same kind of pull request.
 
 The workflow does not need the UNESCO export in the repository (it is not
 published until UNESCO authorizes it, see `DATA_LICENSE.md`): the change check

@@ -27,11 +27,11 @@ SUFFIX_VERSION = {"rev": 1, "bis": 2, "ter": 3, "quater": 4, "quinquies": 5}
 
 # Manual corrections for malformed rev_bis values, checked against the
 # World Heritage Centre records (paper section 4.1, operation 3).
-# Map id_no -> suffix string ('' for none).
+# Map id_no -> suffix string ('' for none). Sites 155 and 205 (raw values
+# "-552" and "-257" in the July 2026 export) were corrected by UNESCO itself
+# to "bis" in the December 2026 export, so their overrides were removed.
 REV_BIS_OVERRIDES: dict[int, str] = {
     893: "rev",
-    205: "",
-    155: "",
 }
 
 TAG_RE = re.compile(r"<[^>]*>")

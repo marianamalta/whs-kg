@@ -18,6 +18,9 @@ so the workflow can skip the rest of the pipeline when nothing changed.
     python check_update.py          # download and compare
     python check_update.py --init   # store the hash of the newest local
                                     # snapshot in data/raw/ (no download)
+    python check_update.py --force  # download and rebuild even if unchanged
+                                    # (after a change to the pipeline or to
+                                    # the authority files)
 """
 import hashlib
 import os
@@ -55,7 +58,7 @@ def init() -> None:
     print(f"stored hash of {snaps[-1].name} in {HASH_FILE}")
 
 
-def main() -> bool:
+def main(force: bool = False) -> bool:
     import extract  # downloads the export into data/raw/
 
     new_csv = extract.main()
@@ -63,6 +66,9 @@ def main() -> bool:
     if new_xls.exists():
         new_xls.unlink()  # keep only the diffable CSV snapshot
     new_h, old_h = content_hash(new_csv), stored_hash()
+    if old_h == new_h and force:
+        print(f"unchanged (hash {new_h[:12]}), rebuild forced")
+        return True
     if old_h == new_h:
         new_csv.unlink()
         print(f"unchanged (hash {new_h[:12]})")
@@ -77,7 +83,7 @@ if __name__ == "__main__":
     if "--init" in sys.argv:
         init()
         sys.exit(0)
-    changed = main()
+    changed = main(force="--force" in sys.argv)
     print(f"changed={'true' if changed else 'false'}")
     gh = os.environ.get("GITHUB_OUTPUT")
     if gh:
