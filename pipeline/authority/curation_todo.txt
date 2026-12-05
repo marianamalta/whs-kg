@@ -1,0 +1,8 @@
+== 1) DANGER TYPES: 0 of 100 danger-listed sites lack a type ==
+   fill the label column in danger_types_todo.csv, allowed: War | Pollution | Natural hazards | Materials | Urbanization
+
+== 2) STATES WITHOUT TGN: 0 iso codes ==
+   add/complete the tgn_id column in states_tgn.csv (numeric id from vocab.getty.edu/tgn/)
+
+== 3) REGION STRINGS NOT IN regions.csv: 0 ==
+   add a row per region name to regions.csv
