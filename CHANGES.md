@@ -1,5 +1,36 @@
 # Changes
 
+## Data releases
+
+Each merge of an update pull request publishes a release tagged
+`v2.0.YYYYMMDD`. Its changelog and SPARQL Update delta are kept in
+`changes/`.
+
+### v2.0.20261205 — World Heritage List after the 48th Committee session (2026)
+
+* Rebuilt from the UNESCO export of December 2026: 1,273 properties
+  (+25 new, none removed; 991 cultural, 240 natural, 42 mixed),
+  100 danger-listing events (+6), 1,177 Wikidata links, 33,763 triples.
+* Danger types assigned for the six new danger listings (sites 299, 940,
+  1411, 1808, 1809, 1810) in `pipeline/authority/danger_types.csv`.
+* Sites 155 and 205 now carry `schema:version 2` ("bis"): UNESCO corrected
+  their malformed `rev_bis` values ("-552", "-257") in its own export, so
+  the manual overrides in `clean.py` were removed.
+* 40 properties have no coordinates in this export (one in July 2026), so
+  they have no point in the graph.
+* SHACL: only the expected violation (site 148, no State Party in the source).
+* Pipeline: reconciliation keeps hand-curated TGN identifiers and hand-chosen
+  Wikidata items for ambiguous sites; the changelog separates real changes
+  from invisible-character changes; the update workflow can force a rebuild
+  after a pipeline fix.
+* Changelogs: `changes/changelog-2026-12-04.txt` (List update) and
+  `changes/changelog-2026-12-05.txt` (sites 155 and 205).
+
+### v2.0.20261204
+
+* First release of MAP 2.0 (see below), built from the July 2026 export:
+  1,248 properties, 94 danger-listing events.
+
 ## 2.0.0 (MAP 2.0) — resubmission to ACM JOCCH
 
 Data model (requires regenerating the graph with `pipeline/build_graph.py`):
