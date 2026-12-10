@@ -8,6 +8,7 @@ infrastructure (INESC TEC):
 | File | Purpose |
 |---|---|
 | `config.ttl` | Configuration of the `whs` dataset (TDB2, read-only, union default graph) |
+| `config-history.ttl` | Configuration of the `whs-history` dataset (one named graph per release) |
 | `w3id-htaccess.txt` | Redirection rules for https://github.com/perma-id/w3id.org/tree/master/whs |
 
 ## Named graphs
@@ -68,3 +69,35 @@ A new release is published when a reviewed update pull request is merged
 (see `pipeline/README.md`). The maintainer then reloads the dataset with
 step 2 above (`PUT` replaces the whole dataset), so the endpoint always holds
 exactly the latest release.
+
+## History of the List
+
+The `whs-history` dataset keeps every release, so that past states of the
+List and the changes between Committee sessions can be queried. The `whs`
+dataset keeps serving only the latest release.
+
+    https://w3id.org/whs/history/sparql          SPARQL endpoint of the history
+    https://w3id.org/whs/release/2026-12-05      core graph of one release
+    https://w3id.org/whs/release                 catalogue of releases
+
+| Graph | Content |
+|---|---|
+| default graph | catalogue: one `void:Dataset` per release: `dcterms:isVersionOf` the dataset, `dcterms:issued`, `owl:versionInfo` (tag), `void:triples`, `dcterms:conformsTo` the profile, `prov:wasRevisionOf` the previous release, `pav:retrievedFrom` / `pav:retrievedOn` the UNESCO export |
+| `https://w3id.org/whs/release/YYYY-MM-DD` | core graph of the release of that day |
+
+Each GitHub release has the file `release-YYYY-MM-DD.nq` attached
+(built by `pipeline/release_graph.py`). After a release, add it with `POST`
+(adds; earlier releases stay):
+
+    curl -u admin:PASSWORD -X POST -H 'Content-Type: application/n-quads' \
+         --data-binary @release-YYYY-MM-DD.nq https://<host>/whs-history/data
+
+Create the dataset once from `config-history.ttl`, as in step 1 above.
+
+Example: properties inscribed in one release but not in an earlier one
+
+    PREFIX dcterms: <http://purl.org/dc/terms/>
+    SELECT ?site ?title WHERE {
+      GRAPH <https://w3id.org/whs/release/2026-12-05> { ?site dcterms:dateAccepted ?y ; dcterms:title ?title FILTER(lang(?title) = "en") }
+      FILTER NOT EXISTS { GRAPH <https://w3id.org/whs/release/2026-12-04> { ?site dcterms:dateAccepted ?y0 } }
+    }

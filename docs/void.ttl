@@ -20,7 +20,7 @@
     dcterms:description "A five-star, FAIR-oriented RDF knowledge graph of the UNESCO World Heritage sites, derived from the official World Heritage Centre syndication export and validated against SHACL shapes derived from a Metadata Application Profile."@en ;
     dcterms:creator     "Mariana Curado Malta" , "Alexandre H. S. Santos" , "Pedro T. L. B. Plácido" ;
     dcterms:publisher   "INESC TEC, Faculdade de Engenharia, Universidade do Porto" ;
-    dcterms:license     <https://creativecommons.org/licenses/by/4.0/> ;
+    dcterms:rights      "Copyright © 1992–2026 UNESCO/World Heritage Centre. All rights reserved. Derived from the World Heritage Centre syndication export; licence pending (authorization to republish under an open licence requested from the Centre). Not endorsed by UNESCO."@en ;
     dcterms:source      <https://whc.unesco.org/en/syndication> ;
     dcterms:issued      "2026-07-15"^^xsd:date ;
     dcterms:modified    "2026-12-05"^^xsd:date ;   # update on release
@@ -67,19 +67,19 @@
     dcterms:title "TriG dump: core graph, RDFS entailments, CIDOC CRM view, schema (named graphs)"@en ;
     dcat:downloadURL <https://marianamalta.github.io/whs-kg/whs-all.trig> ;
     dcat:mediaType "application/trig" ;
-    dcterms:license <https://creativecommons.org/licenses/by/4.0/> .
+    dcterms:rights "Copyright © 1992–2026 UNESCO/World Heritage Centre. All rights reserved. Derived from the World Heritage Centre syndication export; licence pending (authorization to republish under an open licence requested from the Centre). Not endorsed by UNESCO."@en .
 
 <https://w3id.org/whs/distribution/turtle> a dcat:Distribution ;
     dcterms:title "Turtle dump"@en ;
     dcat:downloadURL <https://marianamalta.github.io/whs-kg/whs.ttl> ;
     dcat:mediaType "text/turtle" ;
-    dcterms:license <https://creativecommons.org/licenses/by/4.0/> .
+    dcterms:rights "Copyright © 1992–2026 UNESCO/World Heritage Centre. All rights reserved. Derived from the World Heritage Centre syndication export; licence pending (authorization to republish under an open licence requested from the Centre). Not endorsed by UNESCO."@en .
 
 <https://w3id.org/whs/distribution/ntriples> a dcat:Distribution ;
     dcterms:title "N-Triples dump"@en ;
     dcat:downloadURL <https://marianamalta.github.io/whs-kg/whs.nt> ;
     dcat:mediaType "application/n-triples" ;
-    dcterms:license <https://creativecommons.org/licenses/by/4.0/> .
+    dcterms:rights "Copyright © 1992–2026 UNESCO/World Heritage Centre. All rights reserved. Derived from the World Heritage Centre syndication export; licence pending (authorization to republish under an open licence requested from the Centre). Not endorsed by UNESCO."@en .
 
 # --- Linksets to the external hubs the graph connects to --------
 <https://w3id.org/whs/linkset/wikidata> a void:Linkset ;
