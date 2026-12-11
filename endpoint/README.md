@@ -51,7 +51,7 @@ a DCMI-only consumer queries `dcterms:spatial`, a CRM-only consumer queries the
 
 ## Checks
 
-    # all data, through the union default graph: 101,257 triples in release 2.0
+    # all data, through the union default graph: 102,957 triples in release v2.0.20261205
     curl -H 'Accept: application/sparql-results+json' \
       --data-urlencode 'query=SELECT (COUNT(*) AS ?n) WHERE { ?s ?p ?o }' \
       https://w3id.org/whs/sparql -L
